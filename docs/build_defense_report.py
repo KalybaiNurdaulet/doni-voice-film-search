@@ -675,7 +675,54 @@ def build_story(PAGES):
                         "Hybrid lexical + dense retrieval is a standard way to combine exact-match and semantic signals.",
                         "XLM-RoBERTa (Conneau et al., 2020) — multilingual pretrained encoder used for sentiment.",
                         "ISSAI resources for Kazakh: KazParC parallel corpus, Tilmash translation model, KazSAnDRA "
-                        "sentiment data; FastConformer / NeMo (NVIDIA) for ASR; FLEURS (Conneau et al., 2022) for ASR testing."])]
+                        "sentiment data; FastConformer / NeMo (NVIDIA) for ASR; FLEURS (Conneau et al., 2022) for ASR testing."]) + [
+        PageBreak(), p("Appendix E. Short answers to the guideline's example questions", H1),
+        table([["Question", "Answer (where to show it)"],
+               ["What is the task; how are inputs and targets represented?",
+                "Retrieval: query text → token ids → 256-d vector; target = id of the described film among 2,331. "
+                "Sentiment: text → XLM-R ids; target 0 = NEGATIVE, 1 = POSITIVE. (Part 1; data/search_queries_v3.csv)"],
+               ["How was the dataset collected, labeled, cleaned, split?",
+                "kino.kz reviews with sentiment labels; catalogue from Wikidata/Wikipedia/TMDB; cleaning in 2.4; stratified "
+                "80/20 split, seed 42; search dev/test split by film. (Part 2)"],
+               ["How did you prevent leakage?",
+                "Same fixed split for both models; neutral removed after splitting; dev/test queries share no film; "
+                "exact and near-duplicate checks (src/check_leakage.py); all tuning on dev/validation."],
+               ["What does your tokenizer do? Token IDs, padding, truncation, attention masks.",
+                "SentencePiece splits text into subword pieces from a fixed vocabulary (16k own / 250k XLM-R) and maps "
+                "them to ids; sequences are cut at 128 / 256, padded to the batch maximum, and the mask marks real tokens "
+                "(1) vs padding (0) so attention and pooling ignore padding. Live: Pipeline trace."],
+               ["Explain the architecture and its main components.",
+                "Encoder: embeddings + positions → 4 Transformer layers → mean pooling → unit vector; film score from "
+                "description/review vectors; hybrid with BM25. XLM-R: 12 layers → <s> → dense + tanh → logits. (Part 3)"],
+               ["Why this architecture instead of a simpler baseline?",
+                "It beats the baseline on the same test with CIs that exclude 0: +0.060 Recall@9 over BM25, +0.027 macro-F1 over TF-IDF."],
+               ["Which loss and optimizer, and why?",
+                "InfoNCE: pulls a query towards its film and away from the other 511 films in the batch, the standard "
+                "contrastive loss for retrieval. Weighted cross-entropy for classification with imbalance. AdamW with "
+                "warm-up: stable for Transformers."],
+               ["What do the learning curves show? How do you spot over/underfitting?",
+                "Over-fitting = training loss falls while validation loss rises / validation metric drops. XLM-R validation "
+                "F1 rises every epoch (no over-fitting); encoder loss still falling at the budget (under-fitted). (4.2, 4.4)"],
+               ["Precision vs recall vs F1?",
+                "Precision: of the reviews predicted NEGATIVE, the share truly NEGATIVE. Recall: of the truly NEGATIVE, the "
+                "share found. F1: their harmonic mean (high only if both are high)."],
+               ["Why macro/micro/weighted F1? What does the confusion matrix reveal?",
+                "Macro averages classes equally, so the 28 % NEGATIVE class counts as much as POSITIVE; micro equals accuracy "
+                "for single-label tasks; weighted follows class frequency. The matrix shows XLM-R errors are balanced "
+                "(226 NEG→POS, 241 POS→NEG)."],
+               ["Which checkpoint was selected, and how was the test set kept out?",
+                "XLM-R: epoch 3 by full-validation macro-F1; encoder: final step of a fixed budget; hybrid weight on dev. "
+                "Test evaluated once by separate scripts."],
+               ["Training time, hardware, inference latency?",
+                "Encoder ≈ 150 min, XLM-R ≈ 83 min on a Colab T4; TF-IDF 3 min on CPU. Latency on a MacBook CPU: search ≈ 36 ms, "
+                "XLM-R ≈ 38 ms, ASR ≈ 0.3 s per utterance. (4.1, 6.2)"],
+               ["Show where training config, evaluation code and checkpoint are defined.",
+                "Config: argparse in src/train_search.py and src/train_transformer.py, commands in colab/*.ipynb; evaluation: "
+                "src/evaluate_*.py; checkpoints: models/search_v3_gpu, models/xlmr-sentiment (HF Hub)."],
+               ["Give a model failure and how you would investigate it.",
+                "\"Coraline\" Kazakh query ranks 11th: the trace shows rare kk words split into many pieces and an own-encoder "
+                "rank of 1,119; the catalogue's Kazakh description is a machine translation. Fix: more kk data, hard negatives."]],
+              [0.3, 0.7])]]
 
     return story
 
