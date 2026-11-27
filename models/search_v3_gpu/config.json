@@ -1,0 +1,1 @@
+{"vocab": 16000, "dim": 256, "layers": 4, "heads": 4, "max_len": 128, "data_v3": true}
