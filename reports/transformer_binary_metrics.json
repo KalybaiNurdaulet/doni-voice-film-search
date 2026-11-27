@@ -1,0 +1,22 @@
+{
+  "kino_all": {
+    "n": 19235,
+    "macro_f1": 0.97,
+    "accuracy": 0.976
+  },
+  "cs": {
+    "n": 228,
+    "macro_f1": 1.0,
+    "accuracy": 1.0
+  },
+  "kk": {
+    "n": 534,
+    "macro_f1": 0.974,
+    "accuracy": 0.994
+  },
+  "ru": {
+    "n": 18473,
+    "macro_f1": 0.97,
+    "accuracy": 0.975
+  }
+}

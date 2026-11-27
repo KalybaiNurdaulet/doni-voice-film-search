@@ -1,0 +1,93 @@
+{
+  "hybrid_weight_own": 0.4,
+  "own": {
+    "plot_queries": {
+      "dev": {
+        "n": 90,
+        "recall@1": 0.222,
+        "recall@9": 0.433,
+        "mrr": 0.3,
+        "recall@9_kk": 0.368,
+        "recall@9_kk_ru": 1.0,
+        "recall@9_mix": 0.75,
+        "recall@9_ru": 0.447
+      },
+      "test": {
+        "n": 182,
+        "recall@1": 0.143,
+        "recall@9": 0.363,
+        "mrr": 0.23,
+        "recall@9_kk": 0.333,
+        "recall@9_kk_ru": 0.0,
+        "recall@9_mix": 0.222,
+        "recall@9_ru": 0.411
+      }
+    },
+    "heldout_review": {
+      "recall@1": 0.069,
+      "recall@9": 0.228,
+      "mrr": 0.127
+    },
+    "genre_precision@9": 0.528
+  },
+  "lex": {
+    "plot_queries": {
+      "dev": {
+        "n": 90,
+        "recall@1": 0.456,
+        "recall@9": 0.711,
+        "mrr": 0.544,
+        "recall@9_kk": 0.579,
+        "recall@9_kk_ru": 1.0,
+        "recall@9_mix": 0.5,
+        "recall@9_ru": 0.83
+      },
+      "test": {
+        "n": 182,
+        "recall@1": 0.385,
+        "recall@9": 0.604,
+        "mrr": 0.465,
+        "recall@9_kk": 0.493,
+        "recall@9_kk_ru": 0.0,
+        "recall@9_mix": 0.111,
+        "recall@9_ru": 0.758
+      }
+    },
+    "heldout_review": {
+      "recall@1": 0.14,
+      "recall@9": 0.269,
+      "mrr": 0.193
+    },
+    "genre_precision@9": 0.439
+  },
+  "hybrid": {
+    "plot_queries": {
+      "dev": {
+        "n": 90,
+        "recall@1": 0.467,
+        "recall@9": 0.767,
+        "mrr": 0.568,
+        "recall@9_kk": 0.605,
+        "recall@9_kk_ru": 1.0,
+        "recall@9_mix": 0.75,
+        "recall@9_ru": 0.894
+      },
+      "test": {
+        "n": 182,
+        "recall@1": 0.429,
+        "recall@9": 0.67,
+        "mrr": 0.518,
+        "recall@9_kk": 0.56,
+        "recall@9_kk_ru": 0.333,
+        "recall@9_mix": 0.222,
+        "recall@9_ru": 0.811
+      }
+    },
+    "heldout_review": {
+      "recall@1": 0.186,
+      "recall@9": 0.366,
+      "mrr": 0.252
+    },
+    "genre_precision@9": 0.561
+  }
+}

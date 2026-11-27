@@ -1,0 +1,30 @@
+text,label,pred,case
+"Немного затянуто, бірақ соңы керемет. Советую!",POSITIVE,NEUTRAL,mixed_overall_positive
+"Смотрела ради актёра. Он хорош, остальное посредственно.",NEUTRAL,POSITIVE,balanced
+"Соңы түсініксіз, бәрі шала-пұла түсірілген.",NEGATIVE,NEUTRAL,part_bad
+Expected so much more after that trailer. Boring and full of plot holes.,NEGATIVE,NEUTRAL,unmet_expectation
+"Кішкене созылыңқы, бірақ соңы бәрін ақтайды. Кеңес беремін!",POSITIVE,NEUTRAL,mixed_overall_positive
+"Трейлер посмотрел, пока сложно что-то сказать. Посмотрим, что получится в итоге.",NEUTRAL,NEGATIVE,anticipation
+"Көп күттім, бірақ көңілім толмады. Сюжеті әлсіз, іш пыстырарлық.",NEGATIVE,NEUTRAL,unmet_expectation
+"Жаман емес вообще, даже очень хорошо!",POSITIVE,NEUTRAL,negation
+Деньги на ветер 👎,NEGATIVE,NEUTRAL,short
+"Кино про жизнь. Кому-то покажется глубоким, кому-то скучным.",NEUTRAL,POSITIVE,balanced
+Бір рет көруге де тұрмайды. Ортасында ұйықтап кеттім.,NEGATIVE,NEUTRAL,one_timer
+"Өте ұнады, актерлер мықты, сюжет интересный!",POSITIVE,NEUTRAL,plain
+Уақытымды бекер өткіздім. Ешкімге кеңес бермеймін.,NEGATIVE,NEUTRAL,plain
+"Мүлде ұнамады, достарым мақтаған еді, бірақ бос әурешілік.",NEGATIVE,NEUTRAL,negation
+The first one was a classic; this is a lazy cash grab.,NEGATIVE,NEUTRAL,unmet_expectation
+"Scary as hell, exactly what a good horror should be.",POSITIVE,NEUTRAL,misleading_words
+"Қорқынышты, нағыз сапалы қорқынышты фильм!",POSITIVE,NEUTRAL,misleading_words
+"Так себе, даже на один раз не тянет. Уснул на середине.",NEGATIVE,NEUTRAL,one_timer
+"Oh great, two hours of nothing and an open ending. Bravo.",NEGATIVE,NEUTRAL,sarcasm
+"Актёры старались, сценарий подвёл. Так что впечатления смешанные.",NEUTRAL,POSITIVE,balanced
+Өте керемет! Бүкіл зал күлді 😂,POSITIVE,NEUTRAL,plain
+"Подскажите, в каких кинотеатрах Алматы будет показ на казахском языке?",NEUTRAL,NEGATIVE,anticipation
+"Один раз сходить точно стоит, мы смеялись весь фильм 😂",POSITIVE,NEUTRAL,one_timer
+"Күтпеген едім, бірақ фильм өте жақсы шықты.",POSITIVE,NEUTRAL,unmet_expectation_positive
+"Шедевр, конечно. Особенно графика уровня 2005 года.",NEGATIVE,POSITIVE,sarcasm
+Огонь 🔥🔥🔥,POSITIVE,NEUTRAL,short
+"Актерлер жақсы ойнаған, бірақ сценарийі әлсіз. Әсерім екіұдай.",NEUTRAL,POSITIVE,balanced
+Fans of the genre might enjoy it; for me it was just okay.,NEUTRAL,POSITIVE,niche
+"Не советую, ақшаңызды бекер шығармаңыз.",NEGATIVE,NEUTRAL,negation

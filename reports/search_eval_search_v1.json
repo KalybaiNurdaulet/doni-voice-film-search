@@ -1,0 +1,53 @@
+{
+  "own": {
+    "heldout_review": {
+      "recall@1": 0.046,
+      "recall@9": 0.155,
+      "mrr": 0.086
+    },
+    "plot_queries": {
+      "n": 57,
+      "recall@1": 0.0,
+      "recall@9": 0.105,
+      "mrr": 0.024,
+      "recall@9_ru": 0.162,
+      "recall@9_kk": 0.0,
+      "recall@9_mix": 0.0
+    },
+    "genre_precision@9": 0.333
+  },
+  "tfidf": {
+    "heldout_review": {
+      "recall@1": 0.06,
+      "recall@9": 0.199,
+      "mrr": 0.113
+    },
+    "plot_queries": {
+      "n": 57,
+      "recall@1": 0.211,
+      "recall@9": 0.404,
+      "mrr": 0.293,
+      "recall@9_ru": 0.595,
+      "recall@9_kk": 0.059,
+      "recall@9_mix": 0.0
+    },
+    "genre_precision@9": 0.361
+  },
+  "hybrid": {
+    "heldout_review": {
+      "recall@1": 0.098,
+      "recall@9": 0.275,
+      "mrr": 0.161
+    },
+    "plot_queries": {
+      "n": 57,
+      "recall@1": 0.158,
+      "recall@9": 0.386,
+      "mrr": 0.247,
+      "recall@9_ru": 0.541,
+      "recall@9_kk": 0.118,
+      "recall@9_mix": 0.0
+    },
+    "genre_precision@9": 0.506
+  }
+}
