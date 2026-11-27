@@ -1,0 +1,22 @@
+# Training / data-preparation environment ("p312"), Python 3.12.14
+# Laptop runs: macOS arm64 (MPS). GPU runs: Google Colab (see colab/*.ipynb).
+pandas==3.0.2
+pyarrow==23.0.1
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+matplotlib==3.11.2
+torch==2.14.1
+transformers==5.20.1
+sentencepiece==0.2.2
+huggingface_hub==2.0.0
+requests==2.34.2
+soundfile==0.14.0
+librosa==1.0.1
+# Whisper baseline for the ASR comparison only
+faster-whisper==1.2.1
+ctranslate2==4.8.5
+# PDF report builders (docs/)
+reportlab
+pypdf

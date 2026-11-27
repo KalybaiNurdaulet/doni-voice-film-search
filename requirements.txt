@@ -1,0 +1,16 @@
+# App + evaluation environment ("nemo"), Python 3.11.18, macOS arm64 (Apple M-series, CPU/MPS)
+streamlit==1.65.0
+pandas==3.1.1
+pyarrow==25.0.1
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+joblib==1.6.0
+torch==2.15.0
+transformers==5.24.0
+sentencepiece==0.2.3
+huggingface_hub==2.4.0
+soundfile==0.14.0
+librosa==0.11.0
+requests==2.34.2
+nemo_toolkit[asr]==3.0.0

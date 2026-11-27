@@ -1,0 +1,54 @@
+# --- secrets -------------------------------------------------------------
+.env
+.env.*
+
+# --- OS / Python / editors -------------------------------------------------
+.DS_Store
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# --- large or third-party data (see README → "Data") ----------------------
+data.zip
+data.parquet
+data/*
+!data/search_queries_v3.csv
+!data/search_test_queries.csv
+!data/asr_references.csv
+!data/asr_test_phrases.txt
+!data/synthetic.jsonl
+!data/translation_sample.csv
+
+# --- model weights (see README → "Model checkpoints") ---------------------
+*.nemo
+models/*
+!models/search_v3_gpu/
+models/search_v3_gpu/*
+!models/search_v3_gpu/config.json
+!models/search_v3_gpu/hybrid.json
+!models/search_v3_gpu/spm.model
+!models/search_v3_gpu/spm.vocab
+!models/search_v3_gpu/model.pt
+!models/search_v3_gpu/app_films.parquet
+!models/search_v3_gpu/app_index.npz
+!models/search_v3_gpu/lexical.joblib
+!models/xlmr-sentiment/
+models/xlmr-sentiment/*
+!models/xlmr-sentiment/config.json
+!models/xlmr-sentiment/logit_bias.json
+!models/xlmr-sentiment/tokenizer.json
+!models/xlmr-sentiment/tokenizer_config.json
+!models/sentiment.joblib
+
+# --- local only ------------------------------------------------------------
+recordings/
+backup_3class/
+backup_before_voice/
+nlp_project/
+colab/*.zip
+test.ipynb
+overnight.sh
+retrain.sh
+NLP_Project_Pitching_and_Defense_Guidelines.pdf
