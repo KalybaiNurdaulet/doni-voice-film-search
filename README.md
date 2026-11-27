@@ -57,6 +57,7 @@ src/
   train_transformer.py     sentiment: XLM-R fine-tuning
   experiment_kazsandra.py  experiment: adding KazSAnDRA (Kazakh reviews) to training
   compare_asr.py, eval_asr.py   ASR evaluation (WER)
+  fetch_checkpoints.py     downloads the large weights from Hugging Face Hub
 colab/                     notebooks for GPU training (search encoder, XLM-R)
 data/                      evaluation sets and small samples (large data is not in git)
 models/                    small checkpoints and configs (large weights are downloaded)
@@ -89,12 +90,17 @@ Small files are in the repository. Large weights are stored outside git:
 | File | Size | In git | Where |
 |---|---|---|---|
 | `models/search_v3_gpu/model.pt`, `spm.model`, configs, `app_index.npz`, `lexical.joblib` | ~60 MB | yes | — |
-| `models/search_v3_gpu/app_lex.npz` (BM25 matrix) | 122 MB | no | download, or rebuild with `src/search.py --build` (needs review data) |
-| `models/xlmr-sentiment/model.safetensors` | 1.0 GB | no | download |
-| `model_50000.nemo` (ASR) | 438 MB | no | download |
+| `models/search_v3_gpu/app_lex.npz` (BM25 matrix) | 122 MB | no | Hugging Face Hub |
+| `models/xlmr-sentiment/model.safetensors` | 1.0 GB | no | Hugging Face Hub |
+| `model_50000.nemo` (ASR) | 438 MB | no | Hugging Face Hub |
 | `models/sentiment.joblib` (TF-IDF baseline) | 18 MB | yes | — |
 
-Download links: **TODO — added before submission.**
+Large weights: [huggingface.co/Nurik2005/doni-models](https://huggingface.co/Nurik2005/doni-models).
+Download them into place with:
+
+```sh
+python src/fetch_checkpoints.py
+```
 
 ## Data
 
@@ -142,6 +148,7 @@ preparation.
 
 ```sh
 conda activate nemo
+python src/fetch_checkpoints.py   # once
 ./run.sh                  # http://localhost:8501
 ```
 
