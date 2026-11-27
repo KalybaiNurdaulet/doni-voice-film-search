@@ -1,0 +1,161 @@
+{"text": "Когда уже выйдет вторая часть? Жду с нетерпением, надеюсь не затянут с релизом.", "label": "NEUTRAL", "lang": "ru", "case": "anticipation"}
+{"text": "Трейлер посмотрел, пока сложно что-то сказать. Посмотрим, что получится в итоге.", "label": "NEUTRAL", "lang": "ru", "case": "anticipation"}
+{"text": "Премьера только через месяц, а тут уже оценки ставят. Как так?", "label": "NEUTRAL", "lang": "ru", "case": "anticipation"}
+{"text": "Подскажите, в каких кинотеатрах Алматы будет показ на казахском языке?", "label": "NEUTRAL", "lang": "ru", "case": "anticipation"}
+{"text": "Идём всей семьёй в субботу, потом напишу впечатления.", "label": "NEUTRAL", "lang": "ru", "case": "anticipation"}
+{"text": "Надеюсь, режиссёр не испортит книгу. Ждём.", "label": "NEUTRAL", "lang": "ru", "case": "anticipation"}
+{"text": "А дубляж будет или только субтитры? Хочу понять, стоит ли идти с ребёнком.", "label": "NEUTRAL", "lang": "ru", "case": "anticipation"}
+{"text": "Говорят, съёмки перенесли на следующий год. Жаль, но подождём.", "label": "NEUTRAL", "lang": "ru", "case": "anticipation"}
+{"text": "Билеты уже купили на первый сеанс, интересно, оправдает ли он шумиху.", "label": "NEUTRAL", "lang": "ru", "case": "anticipation"}
+{"text": "Кто-нибудь знает, сколько длится фильм? В описании не указано.", "label": "NEUTRAL", "lang": "ru", "case": "anticipation"}
+{"text": "Сначала советую посмотреть первую часть, иначе сюжет будет непонятен.", "label": "NEUTRAL", "lang": "ru", "case": "informational"}
+{"text": "Фильм снят по реальным событиям 1986 года, кому интересна история — почитайте заранее.", "label": "NEUTRAL", "lang": "ru", "case": "informational"}
+{"text": "После титров есть ещё одна сцена, не уходите сразу.", "label": "NEUTRAL", "lang": "ru", "case": "informational"}
+{"text": "Возрастное ограничение 16+, с маленькими детьми лучше не идти.", "label": "NEUTRAL", "lang": "ru", "case": "informational"}
+{"text": "Это ремейк корейского фильма 2014 года, оригинал тоже можно найти.", "label": "NEUTRAL", "lang": "ru", "case": "informational"}
+{"text": "Ни плохо, ни хорошо. Обычное кино, каких много.", "label": "NEUTRAL", "lang": "ru", "case": "balanced"}
+{"text": "Средне. Есть удачные моменты, есть провальные, в целом на троечку.", "label": "NEUTRAL", "lang": "ru", "case": "balanced"}
+{"text": "Противоречивые чувства. Картинка красивая, но история пустая. Не знаю, советовать или нет.", "label": "NEUTRAL", "lang": "ru", "case": "balanced"}
+{"text": "Начало скучное, но со второй половины становится интереснее. В целом нормально.", "label": "NEUTRAL", "lang": "ru", "case": "part_bad"}
+{"text": "Актёры старались, сценарий подвёл. Так что впечатления смешанные.", "label": "NEUTRAL", "lang": "ru", "case": "balanced"}
+{"text": "Фильм-одноразка: посмотреть можно, пересматривать не буду.", "label": "NEUTRAL", "lang": "ru", "case": "one_timer"}
+{"text": "На один раз. Ничего особенного, но и время зря не потратил.", "label": "NEUTRAL", "lang": "ru", "case": "one_timer"}
+{"text": "Для вечера под попкорн сойдёт, но шедевром не назовёшь.", "label": "NEUTRAL", "lang": "ru", "case": "one_timer"}
+{"text": "Обычная мелодрама, кому нравится жанр — посмотрите, остальным можно пропустить.", "label": "NEUTRAL", "lang": "ru", "case": "niche"}
+{"text": "Любителям артхауса, наверное, зайдёт. Мне было тяжеловато, но понимаю, за что его хвалят.", "label": "NEUTRAL", "lang": "ru", "case": "niche"}
+{"text": "Сын в восторге, мне было скучновато. Детский фильм, что с него взять.", "label": "NEUTRAL", "lang": "ru", "case": "balanced"}
+{"text": "Музыка отличная, а вот сюжет так себе. Пятьдесят на пятьдесят.", "label": "NEUTRAL", "lang": "ru", "case": "balanced"}
+{"text": "Смотрела ради актёра. Он хорош, остальное посредственно.", "label": "NEUTRAL", "lang": "ru", "case": "balanced"}
+{"text": "Не понял, о чём фильм, но снято необычно. Пока не могу дать оценку.", "label": "NEUTRAL", "lang": "ru", "case": "balanced"}
+{"text": "Сравнивать с первой частью бессмысленно, это просто другое кино. Не лучше и не хуже.", "label": "NEUTRAL", "lang": "ru", "case": "balanced"}
+{"text": "Ожидала большего, но и разочарованием назвать не могу. Нормально.", "label": "NEUTRAL", "lang": "ru", "case": "balanced"}
+{"text": "Первая половина затянута, финал неплохой. В сумме середнячок.", "label": "NEUTRAL", "lang": "ru", "case": "part_bad"}
+{"text": "Ждал шедевр, а получил крепкий середняк. Не плохо, но и не вау.", "label": "NEUTRAL", "lang": "ru", "case": "unmet_expectation"}
+{"text": "Сценаристам надо было поработать ещё, а операторам спасибо. Оценка нейтральная.", "label": "NEUTRAL", "lang": "ru", "case": "balanced"}
+{"text": "Кино про жизнь. Кому-то покажется глубоким, кому-то скучным.", "label": "NEUTRAL", "lang": "ru", "case": "balanced"}
+{"text": "Ожидал гораздо большего после такого трейлера. Скучно, сюжет дырявый, разочарован.", "label": "NEGATIVE", "lang": "ru", "case": "unmet_expectation"}
+{"text": "Первая часть была шедевром, а это жалкое подобие. Зря шёл.", "label": "NEGATIVE", "lang": "ru", "case": "unmet_expectation"}
+{"text": "Так себе, даже на один раз не тянет. Уснул на середине.", "label": "NEGATIVE", "lang": "ru", "case": "one_timer"}
+{"text": "Реклама обещала комедию года, а по факту ни разу не засмеялся.", "label": "NEGATIVE", "lang": "ru", "case": "unmet_expectation"}
+{"text": "Ну просто гениально: два часа ни о чём и открытый финал. Браво.", "label": "NEGATIVE", "lang": "ru", "case": "sarcasm"}
+{"text": "Спасибо создателям за возможность выспаться в кинотеатре.", "label": "NEGATIVE", "lang": "ru", "case": "sarcasm"}
+{"text": "Отличный фильм, если вы любите смотреть, как тратят бюджет впустую.", "label": "NEGATIVE", "lang": "ru", "case": "sarcasm"}
+{"text": "Шедевр, конечно. Особенно графика уровня 2005 года.", "label": "NEGATIVE", "lang": "ru", "case": "sarcasm"}
+{"text": "Не советую. Ни сюжета, ни игры актёров.", "label": "NEGATIVE", "lang": "ru", "case": "negation"}
+{"text": "Не понравилось совсем, хотя друзья хвалили.", "label": "NEGATIVE", "lang": "ru", "case": "negation"}
+{"text": "Актёры хорошие, но это не спасает абсолютно провальный сценарий. Ушли с середины.", "label": "NEGATIVE", "lang": "ru", "case": "mixed_overall_negative"}
+{"text": "Пара смешных шуток не окупает полтора часа скуки.", "label": "NEGATIVE", "lang": "ru", "case": "mixed_overall_negative"}
+{"text": "Начало бодрое, потом всё развалилось, а концовка вообще бред.", "label": "NEGATIVE", "lang": "ru", "case": "part_bad"}
+{"text": "Музыка единственный плюс. Всё остальное — мимо.", "label": "NEGATIVE", "lang": "ru", "case": "mixed_overall_negative"}
+{"text": "Деньги на ветер 👎", "label": "NEGATIVE", "lang": "ru", "case": "short"}
+{"text": "Отстой.", "label": "NEGATIVE", "lang": "ru", "case": "short"}
+{"text": "Пустая трата времени, жаль потраченных денег и вечера.", "label": "NEGATIVE", "lang": "ru", "case": "plain"}
+{"text": "Сюжет предсказуем с первых минут, герои картонные.", "label": "NEGATIVE", "lang": "ru", "case": "plain"}
+{"text": "Очень длинно и нудно, разве что для фанатов жанра. Мне не зашло.", "label": "NEGATIVE", "lang": "ru", "case": "niche"}
+{"text": "Звук в зале был ужасный, но фильм тут ни при чём — сам фильм тоже слабый.", "label": "NEGATIVE", "lang": "ru", "case": "plain"}
+{"text": "Не ожидал, но фильм оказался очень достойным. Приятно удивлён!", "label": "POSITIVE", "lang": "ru", "case": "negation"}
+{"text": "Неплохо, совсем неплохо! Пожалуй, пересмотрю.", "label": "POSITIVE", "lang": "ru", "case": "negation"}
+{"text": "Ни капли не пожалела, что пошла. Советую.", "label": "POSITIVE", "lang": "ru", "case": "negation"}
+{"text": "Не шедевр, но очень душевно. Посмотрели с удовольствием, 8/10.", "label": "POSITIVE", "lang": "ru", "case": "mixed_overall_positive"}
+{"text": "Немного затянуто в середине, но финал всё окупает. Рекомендую!", "label": "POSITIVE", "lang": "ru", "case": "mixed_overall_positive"}
+{"text": "Есть мелкие недочёты, но в целом отличное кино для всей семьи.", "label": "POSITIVE", "lang": "ru", "case": "mixed_overall_positive"}
+{"text": "Один раз сходить точно стоит, мы смеялись весь фильм 😂", "label": "POSITIVE", "lang": "ru", "case": "one_timer"}
+{"text": "Скептически относился к нашему кино, но этот фильм меня переубедил.", "label": "POSITIVE", "lang": "ru", "case": "negation"}
+{"text": "Огонь 🔥🔥🔥", "label": "POSITIVE", "lang": "ru", "case": "short"}
+{"text": "Топ!", "label": "POSITIVE", "lang": "ru", "case": "short"}
+{"text": "Шикарно, мурашки по коже весь фильм.", "label": "POSITIVE", "lang": "ru", "case": "plain"}
+{"text": "Плакала в конце. Очень трогательная история, спасибо создателям.", "label": "POSITIVE", "lang": "ru", "case": "plain"}
+{"text": "Думала, будет очередная скучная драма, а вышло сильное кино.", "label": "POSITIVE", "lang": "ru", "case": "unmet_expectation_positive"}
+{"text": "Страшно до жути, как и должно быть в хорошем хорроре!", "label": "POSITIVE", "lang": "ru", "case": "misleading_words"}
+{"text": "Убойная комедия, ржали всем залом.", "label": "POSITIVE", "lang": "ru", "case": "misleading_words"}
+{"text": "Жестокий, мрачный и при этом потрясающий фильм.", "label": "POSITIVE", "lang": "ru", "case": "misleading_words"}
+{"text": "Наше кино растёт! Гордость берёт за казахстанских режиссёров.", "label": "POSITIVE", "lang": "ru", "case": "plain"}
+{"text": "Пересматривала три раза, и каждый раз нахожу что-то новое.", "label": "POSITIVE", "lang": "ru", "case": "plain"}
+{"text": "Дети в восторге, да и мы с мужем не скучали.", "label": "POSITIVE", "lang": "ru", "case": "plain"}
+{"text": "Смешно, легко, с хорошим посылом. Что ещё надо для выходных?", "label": "POSITIVE", "lang": "ru", "case": "plain"}
+{"text": "Екінші бөлімін қашан шығарасыздар? Асыға күтеміз!", "label": "NEUTRAL", "lang": "kk", "case": "anticipation"}
+{"text": "Трейлерін көрдім, әзірге ештеңе айта алмаймын. Көреміз.", "label": "NEUTRAL", "lang": "kk", "case": "anticipation"}
+{"text": "Премьерасы қай күні болады? Кинотеатрларда қашаннан бастап көрсетіледі?", "label": "NEUTRAL", "lang": "kk", "case": "anticipation"}
+{"text": "Сенбі күні отбасымызбен барамыз, кейін пікірімді жазамын.", "label": "NEUTRAL", "lang": "kk", "case": "anticipation"}
+{"text": "Алдымен бірінші бөлімін көріңіздер, әйтпесе түсінбейсіздер.", "label": "NEUTRAL", "lang": "kk", "case": "informational"}
+{"text": "Жаман да емес, жақсы да емес. Орташа кино.", "label": "NEUTRAL", "lang": "kk", "case": "balanced"}
+{"text": "Бір рет көруге болады, қайта көрмеймін.", "label": "NEUTRAL", "lang": "kk", "case": "one_timer"}
+{"text": "Басы іш пыстырады, ортасынан бастап қызықты бола бастайды. Жалпы орташа.", "label": "NEUTRAL", "lang": "kk", "case": "part_bad"}
+{"text": "Актерлер жақсы ойнаған, бірақ сценарийі әлсіз. Әсерім екіұдай.", "label": "NEUTRAL", "lang": "kk", "case": "balanced"}
+{"text": "Балаларға ұнады, маған онша емес. Балалар киносы ғой.", "label": "NEUTRAL", "lang": "kk", "case": "balanced"}
+{"text": "Бұл жанрды жақсы көретіндерге ұнауы мүмкін, мен үшін жай ғана кино.", "label": "NEUTRAL", "lang": "kk", "case": "niche"}
+{"text": "Көп күттім, бірақ жай ғана орташа фильм болып шықты.", "label": "NEUTRAL", "lang": "kk", "case": "unmet_expectation"}
+{"text": "Титрлерден кейін тағы бір көрініс бар, бірден шықпаңыздар.", "label": "NEUTRAL", "lang": "kk", "case": "informational"}
+{"text": "Нақты оқиғаға негізделген фильм екен, тарихын оқып алған жөн.", "label": "NEUTRAL", "lang": "kk", "case": "informational"}
+{"text": "Көп күттім, бірақ көңілім толмады. Сюжеті әлсіз, іш пыстырарлық.", "label": "NEGATIVE", "lang": "kk", "case": "unmet_expectation"}
+{"text": "Уақытымды бекер өткіздім. Ешкімге кеңес бермеймін.", "label": "NEGATIVE", "lang": "kk", "case": "plain"}
+{"text": "Бір рет көруге де тұрмайды. Ортасында ұйықтап кеттім.", "label": "NEGATIVE", "lang": "kk", "case": "one_timer"}
+{"text": "Мүлде ұнамады, достарым мақтаған еді, бірақ бос әурешілік.", "label": "NEGATIVE", "lang": "kk", "case": "negation"}
+{"text": "Бірінші бөлімі керемет еді, ал мынау әлсіз көшірмесі ғана.", "label": "NEGATIVE", "lang": "kk", "case": "unmet_expectation"}
+{"text": "Әзілдері күлкілі емес, актерлері нашар ойнаған.", "label": "NEGATIVE", "lang": "kk", "case": "plain"}
+{"text": "Музыкасы ғана жақсы, қалғаны түкке тұрғысыз.", "label": "NEGATIVE", "lang": "kk", "case": "mixed_overall_negative"}
+{"text": "Ақшаға обал 👎", "label": "NEGATIVE", "lang": "kk", "case": "short"}
+{"text": "Соңы түсініксіз, бәрі шала-пұла түсірілген.", "label": "NEGATIVE", "lang": "kk", "case": "part_bad"}
+{"text": "Нағыз шедевр ғой, екі сағат бойы ештеңе болмайды. Рақмет, ұйықтап алдым.", "label": "NEGATIVE", "lang": "kk", "case": "sarcasm"}
+{"text": "Жаман емес, тіпті ұнады! Тағы көремін.", "label": "POSITIVE", "lang": "kk", "case": "negation"}
+{"text": "Күтпеген едім, бірақ фильм өте жақсы шықты.", "label": "POSITIVE", "lang": "kk", "case": "unmet_expectation_positive"}
+{"text": "Кішкене созылыңқы, бірақ соңы бәрін ақтайды. Кеңес беремін!", "label": "POSITIVE", "lang": "kk", "case": "mixed_overall_positive"}
+{"text": "Өте керемет! Бүкіл зал күлді 😂", "label": "POSITIVE", "lang": "kk", "case": "plain"}
+{"text": "Жылап шықтым, өте әсерлі фильм. Рақмет авторларға!", "label": "POSITIVE", "lang": "kk", "case": "plain"}
+{"text": "Қазақ киносы өсіп келеді, мақтанамын!", "label": "POSITIVE", "lang": "kk", "case": "plain"}
+{"text": "Отбасымызбен көрдік, бәрімізге ұнады.", "label": "POSITIVE", "lang": "kk", "case": "plain"}
+{"text": "Қорқынышты, нағыз сапалы қорқынышты фильм!", "label": "POSITIVE", "lang": "kk", "case": "misleading_words"}
+{"text": "Мықты 🔥", "label": "POSITIVE", "lang": "kk", "case": "short"}
+{"text": "Бір рет болса да міндетті түрде көріңіздер, өкінбейсіздер.", "label": "POSITIVE", "lang": "kk", "case": "one_timer"}
+{"text": "Кемшіліктері бар, бірақ жалпы алғанда керемет фильм.", "label": "POSITIVE", "lang": "kk", "case": "mixed_overall_positive"}
+{"text": "Екінші часть қашан шығады? Ждём!", "label": "NEUTRAL", "lang": "cs", "case": "anticipation"}
+{"text": "Кино жаман емес, но и не шедевр. Нормально.", "label": "NEUTRAL", "lang": "cs", "case": "balanced"}
+{"text": "Бір рет посмотреть можно, қайта көрмеймін.", "label": "NEUTRAL", "lang": "cs", "case": "one_timer"}
+{"text": "Начало іш пыстырады, бірақ конец норм. Орташа.", "label": "NEUTRAL", "lang": "cs", "case": "part_bad"}
+{"text": "Сенбіде барамыз всей семьёй, потом жазамын.", "label": "NEUTRAL", "lang": "cs", "case": "anticipation"}
+{"text": "Актеры жақсы, сценарий слабый. Әсерім смешанный.", "label": "NEUTRAL", "lang": "cs", "case": "balanced"}
+{"text": "Билет алдық на премьеру, посмотрим что будет.", "label": "NEUTRAL", "lang": "cs", "case": "anticipation"}
+{"text": "Балаларға норм, взрослым скучновато.", "label": "NEUTRAL", "lang": "cs", "case": "balanced"}
+{"text": "Көп күттім, но разочарован. Сюжеті слабый.", "label": "NEGATIVE", "lang": "cs", "case": "unmet_expectation"}
+{"text": "Вообще не понравилось, уақытқа обал.", "label": "NEGATIVE", "lang": "cs", "case": "plain"}
+{"text": "Скучно, ортасында ұйықтап қалдым 😴", "label": "NEGATIVE", "lang": "cs", "case": "plain"}
+{"text": "Бірінші часть лучше была, это вообще ни о чём.", "label": "NEGATIVE", "lang": "cs", "case": "unmet_expectation"}
+{"text": "Не советую, ақшаңызды бекер шығармаңыз.", "label": "NEGATIVE", "lang": "cs", "case": "negation"}
+{"text": "Музыка жақсы, остальное ужас.", "label": "NEGATIVE", "lang": "cs", "case": "mixed_overall_negative"}
+{"text": "Супер кино, бәріне советую 👍", "label": "POSITIVE", "lang": "cs", "case": "plain"}
+{"text": "Өте ұнады, актерлер мықты, сюжет интересный!", "label": "POSITIVE", "lang": "cs", "case": "plain"}
+{"text": "Жаман емес вообще, даже очень хорошо!", "label": "POSITIVE", "lang": "cs", "case": "negation"}
+{"text": "Немного затянуто, бірақ соңы керемет. Советую!", "label": "POSITIVE", "lang": "cs", "case": "mixed_overall_positive"}
+{"text": "Ржали всем залом, нағыз комедия 😂", "label": "POSITIVE", "lang": "cs", "case": "plain"}
+{"text": "Отандық кино растёт, молодцы!", "label": "POSITIVE", "lang": "cs", "case": "plain"}
+{"text": "Can't wait for the sequel, hope they don't delay it again.", "label": "NEUTRAL", "lang": "en", "case": "anticipation"}
+{"text": "Saw the trailer, hard to say anything yet. We'll see.", "label": "NEUTRAL", "lang": "en", "case": "anticipation"}
+{"text": "Does anyone know if there's a post-credits scene?", "label": "NEUTRAL", "lang": "en", "case": "anticipation"}
+{"text": "Going this weekend with my family, will post my thoughts after.", "label": "NEUTRAL", "lang": "en", "case": "anticipation"}
+{"text": "Watch the first film before this one, otherwise the plot won't make sense.", "label": "NEUTRAL", "lang": "en", "case": "informational"}
+{"text": "It's a remake of a 2014 Korean film, if anyone wants to compare.", "label": "NEUTRAL", "lang": "en", "case": "informational"}
+{"text": "Not bad, not great. Just an average movie.", "label": "NEUTRAL", "lang": "en", "case": "balanced"}
+{"text": "Watchable once, but I won't rewatch it.", "label": "NEUTRAL", "lang": "en", "case": "one_timer"}
+{"text": "Slow first half, decent ending. Overall it's fine.", "label": "NEUTRAL", "lang": "en", "case": "part_bad"}
+{"text": "Great visuals, weak story. Mixed feelings.", "label": "NEUTRAL", "lang": "en", "case": "balanced"}
+{"text": "Fans of the genre might enjoy it; for me it was just okay.", "label": "NEUTRAL", "lang": "en", "case": "niche"}
+{"text": "My kids loved it, I was a bit bored. It's a kids' movie after all.", "label": "NEUTRAL", "lang": "en", "case": "balanced"}
+{"text": "Expected a masterpiece, got a solid but forgettable film.", "label": "NEUTRAL", "lang": "en", "case": "unmet_expectation"}
+{"text": "Expected so much more after that trailer. Boring and full of plot holes.", "label": "NEGATIVE", "lang": "en", "case": "unmet_expectation"}
+{"text": "Not even worth watching once. I fell asleep halfway through.", "label": "NEGATIVE", "lang": "en", "case": "one_timer"}
+{"text": "Oh great, two hours of nothing and an open ending. Bravo.", "label": "NEGATIVE", "lang": "en", "case": "sarcasm"}
+{"text": "Thanks to the director for the best nap I've had in a cinema.", "label": "NEGATIVE", "lang": "en", "case": "sarcasm"}
+{"text": "The cast is good but it can't save a terrible script.", "label": "NEGATIVE", "lang": "en", "case": "mixed_overall_negative"}
+{"text": "Don't recommend it. No plot, no acting.", "label": "NEGATIVE", "lang": "en", "case": "negation"}
+{"text": "Waste of money 👎", "label": "NEGATIVE", "lang": "en", "case": "short"}
+{"text": "Started strong, then completely fell apart. The ending made no sense.", "label": "NEGATIVE", "lang": "en", "case": "part_bad"}
+{"text": "The first one was a classic; this is a lazy cash grab.", "label": "NEGATIVE", "lang": "en", "case": "unmet_expectation"}
+{"text": "Didn't expect much, but it turned out really good. Pleasantly surprised!", "label": "POSITIVE", "lang": "en", "case": "unmet_expectation_positive"}
+{"text": "Not bad at all! I'd watch it again.", "label": "POSITIVE", "lang": "en", "case": "negation"}
+{"text": "A bit slow in the middle, but the finale makes up for everything. Recommend!", "label": "POSITIVE", "lang": "en", "case": "mixed_overall_positive"}
+{"text": "Scary as hell, exactly what a good horror should be.", "label": "POSITIVE", "lang": "en", "case": "misleading_words"}
+{"text": "Dark, brutal and absolutely stunning.", "label": "POSITIVE", "lang": "en", "case": "misleading_words"}
+{"text": "Cried at the end. Such a touching story.", "label": "POSITIVE", "lang": "en", "case": "plain"}
+{"text": "Fire 🔥🔥", "label": "POSITIVE", "lang": "en", "case": "short"}
+{"text": "Definitely worth seeing at least once, the whole theater was laughing.", "label": "POSITIVE", "lang": "en", "case": "one_timer"}
+{"text": "Not a masterpiece, but very heartfelt. Enjoyed it, 8/10.", "label": "POSITIVE", "lang": "en", "case": "mixed_overall_positive"}
