@@ -513,6 +513,51 @@ class FilmIndex:
         return np.vstack(out)
 
 
+class Monitor:
+    """Validation during training, written to history.json every --eval-every steps.
+
+    val_loss    — the same symmetric InfoNCE loss on held-out pairs (hidden review ↔ film description)
+                  that never enter training;
+    dev_recall9 — Recall@9 of the own encoder alone on the dev search queries (v3 data only).
+    The test queries are never touched here.
+    """
+
+    def __init__(self, embed, docs, reviews, heldout, n_val=768):
+        self.embed = embed
+        self.pairs = [(rev, docs[k][0][1]) for rev, k in heldout if docs.get(k)][:n_val]
+        self.dev = None
+        if DATA_V3 and (DATA / "search_queries_v3.csv").exists():
+            index = FilmIndex(None, docs, reviews)
+            pos = {k: i for i, k in enumerate(index.keys)}
+            q = pd.read_csv(DATA / "search_queries_v3.csv", dtype=str)
+            q = q[q["split"] == "dev"]
+            gold = [[pos[f"tmdb:{x}"] for x in g.split("|") if f"tmdb:{x}" in pos] for g in q["gold"]]
+            keep = [i for i, g in enumerate(gold) if g]
+            self.dev = (index, [strip_filler(q["query"].iloc[i]) for i in keep], [gold[i] for i in keep])
+
+    @torch.no_grad()
+    def __call__(self, batch):
+        model = self.embed.model
+        model.eval()
+        losses = []
+        for s in range(0, len(self.pairs) - batch + 1, batch):
+            part = self.pairs[s:s + batch]
+            a = model(*self.embed.tensors([p[0] for p in part])).float()
+            b = model(*self.embed.tensors([p[1] for p in part])).float()
+            logits = a @ b.T / 0.05
+            target = torch.arange(len(part), device=logits.device)
+            losses.append(((F.cross_entropy(logits, target) + F.cross_entropy(logits.T, target)) / 2).item())
+        out = {"val_loss": round(float(np.mean(losses)), 4) if losses else None}
+        if self.dev:
+            index, queries, gold = self.dev
+            own = FilmIndex.from_arrays(index.keys, index.dpad, index.rpad, self.embed(index.texts))
+            sc = own.scores(self.embed(queries))
+            ranks = [min((sc[i] > sc[i, j]).sum() for j in g) for i, g in enumerate(gold)]
+            out["dev_recall9_own"] = round(float(np.mean([r < 9 for r in ranks])), 4)
+        model.train()
+        return out
+
+
 def recall_at(scores, gold, ks=(1, 9)):
     ranks = [(scores[i] > scores[i, g]).sum() for i, g in enumerate(gold)]
     return {f"recall@{k}": round(float(np.mean([r < k for r in ranks])), 3) for k in ks} | \
@@ -665,6 +710,7 @@ def main():
     ap.add_argument("--data-v3", action="store_true", help="данные и оценка версии 3 (см. src/prepare_v3.py)")
     ap.add_argument("--amp", action="store_true", help="смешанная точность fp16 (только CUDA/Colab) — быстрее")
     ap.add_argument("--resume", action="store_true", help="продолжить с промежуточного сохранения в --out (обрыв Colab)")
+    ap.add_argument("--eval-every", type=int, default=1000, help="validation loss + dev Recall@9 every N steps (0 = off)")
     args = ap.parse_args()
     OUT = Path(args.out)
     if args.eval_only and (OUT / "config.json").exists():
@@ -728,6 +774,13 @@ def main():
     use_amp = args.amp and device.type == "cuda"
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
 
+    monitor = Monitor(embed, docs, reviews, heldout) if args.eval_every else None
+    hist_path = OUT / "history.json"
+    history = json.loads(hist_path.read_text()) if start_step and hist_path.exists() else []
+    history = [h for h in history if h["step"] <= start_step]
+    best_dev = max([h.get("dev_recall9_own", -1) for h in history], default=-1)
+    window = []
+
     t0, running = time.time(), 0.0
     for step in range(start_step + 1, args.steps + 1):
         if step > total["n"]:
@@ -750,6 +803,7 @@ def main():
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         scaler.step(opt); scaler.update(); sched.step()
         running = 0.98 * running + 0.02 * loss.item() if step > start_step + 1 else loss.item()
+        window.append(loss.item())
         if step == start_step + 100 and args.max_minutes and not resumed_total:
             per = (time.time() - t0) / 100
             total["n"] = min(args.steps, max(200, int(args.max_minutes * 60 / per)))
@@ -758,12 +812,26 @@ def main():
             el, done = time.time() - t0, step - start_step
             print(f"  шаг {step}/{total['n']} · loss {running:.3f} · {el / 60:.1f} мин, "
                   f"осталось ~{el / done * (total['n'] - step) / 60:.0f} мин", flush=True)
+        if monitor and (step % args.eval_every == 0 or step == total["n"]):
+            rec = {"step": step, "train_loss": round(float(np.mean(window)), 4), "lr": sched.get_last_lr()[0],
+                   "minutes": round((time.time() - t0) / 60, 1)} | monitor(args.batch)
+            window = []
+            history.append(rec)
+            hist_path.write_text(json.dumps(history, indent=1))
+            print(f"  [val] шаг {step} · train {rec['train_loss']:.3f} · val {rec['val_loss']} · "
+                  f"dev R@9 own {rec.get('dev_recall9_own')}", flush=True)
+            if rec.get("dev_recall9_own", -1) > best_dev:  # лучший по dev — для справки, итоговая модель = последний шаг
+                best_dev = rec["dev_recall9_own"]
+                torch.save(model.state_dict(), OUT / "model_best_dev.pt")
         if step % 1000 == 0:
             torch.save(model.state_dict(), OUT / "model.pt")  # промежуточное сохранение
             progress_path.write_text(json.dumps({"step": step, "total": total["n"]}))
 
     torch.save(model.state_dict(), OUT / "model.pt")
     progress_path.write_text(json.dumps({"step": total["n"], "total": total["n"]}))
+    if history:
+        (REPORTS / f"search_history_{OUT.name}.json").write_text(json.dumps(
+            {"config": vars(args), "device": str(device), "history": history}, indent=1, default=str))
 
     print("\nПроверка качества (own — своя модель, lex — BM25 по каталогу, hybrid — вместе)")
     metrics = {"heldout_reviews": len(heldout), "films": len(docs)}

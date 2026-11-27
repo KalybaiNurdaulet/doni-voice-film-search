@@ -1,0 +1,135 @@
+{
+  "split": "20 % stratified hold-out of data.parquet (random_state=42), neutral removed",
+  "positive_class_for_auc": "NEGATIVE",
+  "TF-IDF + LogReg": {
+    "n": 19235,
+    "accuracy": 0.9533,
+    "macro_f1": 0.9431,
+    "weighted_f1": 0.9535,
+    "per_class": {
+      "NEGATIVE": {
+        "precision": 0.9036,
+        "recall": 0.9352,
+        "f1": 0.9191,
+        "support": 5463
+      },
+      "POSITIVE": {
+        "precision": 0.9739,
+        "recall": 0.9604,
+        "f1": 0.9671,
+        "support": 13772
+      }
+    },
+    "roc_auc": 0.9899,
+    "pr_auc_negative": 0.9775,
+    "confusion_matrix": [
+      [
+        5109,
+        354
+      ],
+      [
+        545,
+        13227
+      ]
+    ],
+    "accuracy_95ci": [
+      0.9501,
+      0.9562
+    ],
+    "macro_f1_95ci": [
+      0.9392,
+      0.9468
+    ],
+    "resamples": 1000,
+    "by_language": {
+      "cs": {
+        "n": 228,
+        "accuracy": 0.9693,
+        "macro_f1": 0.9494
+      },
+      "kk": {
+        "n": 534,
+        "accuracy": 0.9813,
+        "macro_f1": 0.9058
+      },
+      "ru": {
+        "n": 18473,
+        "accuracy": 0.9523,
+        "macro_f1": 0.9428
+      }
+    }
+  },
+  "XLM-R": {
+    "n": 19235,
+    "accuracy": 0.9757,
+    "macro_f1": 0.9702,
+    "weighted_f1": 0.9757,
+    "per_class": {
+      "NEGATIVE": {
+        "precision": 0.956,
+        "recall": 0.9586,
+        "f1": 0.9573,
+        "support": 5463
+      },
+      "POSITIVE": {
+        "precision": 0.9836,
+        "recall": 0.9825,
+        "f1": 0.983,
+        "support": 13772
+      }
+    },
+    "roc_auc": 0.9956,
+    "pr_auc_negative": 0.9908,
+    "confusion_matrix": [
+      [
+        5237,
+        226
+      ],
+      [
+        241,
+        13531
+      ]
+    ],
+    "accuracy_95ci": [
+      0.9735,
+      0.9779
+    ],
+    "macro_f1_95ci": [
+      0.9675,
+      0.9728
+    ],
+    "resamples": 1000,
+    "by_language": {
+      "cs": {
+        "n": 228,
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "kk": {
+        "n": 534,
+        "accuracy": 0.9944,
+        "macro_f1": 0.9739
+      },
+      "ru": {
+        "n": 18473,
+        "accuracy": 0.9749,
+        "macro_f1": 0.9696
+      }
+    }
+  },
+  "xlmr_vs_tfidf_paired_bootstrap": {
+    "macro_f1_diff_mean": 0.027,
+    "macro_f1_diff_95ci": [
+      0.0234,
+      0.0307
+    ],
+    "share_of_resamples_b_better": 1.0
+  },
+  "xlmr_batch_inference_seconds": 158.5,
+  "latency": {
+    "tfidf_cpu_ms_per_text": 0.9,
+    "xlmr_cpu_ms_per_text": 38.5,
+    "xlmr_parameters": 278045955,
+    "sample_texts": 50
+  }
+}

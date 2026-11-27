@@ -1,0 +1,27 @@
+{
+  "dataset": "google/fleurs test (one recording per sentence id)",
+  "normalisation": "lower-case, ё→е, punctuation removed",
+  "asr_model_note": "model_50000.nemo is a third-party checkpoint used as is (not trained in this project)",
+  "nemo_kk_kz": {
+    "utterances": 349,
+    "wer": 0.1118,
+    "wer_95ci": [
+      0.0988,
+      0.1282
+    ],
+    "cer": 0.0467,
+    "real_time_factor_cpu": 0.022,
+    "median_seconds_per_utterance": 0.3
+  },
+  "nemo_ru_ru": {
+    "utterances": 344,
+    "wer": 0.137,
+    "wer_95ci": [
+      0.1248,
+      0.1509
+    ],
+    "cer": 0.0636,
+    "real_time_factor_cpu": 0.032,
+    "median_seconds_per_utterance": 0.36
+  }
+}

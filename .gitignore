@@ -52,3 +52,6 @@ test.ipynb
 overnight.sh
 retrain.sh
 NLP_Project_Pitching_and_Defense_Guidelines.pdf
+
+# generated locally; contains review texts (not redistributed)
+reports/sentiment_errors.csv

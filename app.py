@@ -6,6 +6,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -199,17 +200,67 @@ def save_recording(wav: bytes, text: str) -> None:
 
 
 def answer_voice(wav: bytes) -> dict:
+    t = time.perf_counter()
     text = transcribe(wav)
+    asr_ms = (time.perf_counter() - t) * 1000
     if RECORDINGS:
         save_recording(wav, text)
-    heard = strip_commands(text)
+    return answer_text(strip_commands(text), raw=text, asr_ms=asr_ms)
+
+
+def answer_text(heard: str, raw: str | None = None, asr_ms: float | None = None) -> dict:
     if not heard:
         return {"heard": ""}
     # TF-IDF обучался на очищенном тексте в нижнем регистре, трансформеру нужен исходный
-    inp = heard if isinstance(model, TransformerModel) else clean_text(heard)
+    inp = heard if hasattr(model, "tok") else clean_text(heard)
+    t = time.perf_counter()
     proba = model.predict_proba([inp])[0]
+    sent_ms = (time.perf_counter() - t) * 1000
     pred = model.classes_[proba.argmax()]
-    return {"heard": heard, "proba": proba, "pred": pred, "matches": find_movies(heard)}
+    t = time.perf_counter()
+    matches = find_movies(heard)
+    search_ms = (time.perf_counter() - t) * 1000
+    timings = {"ASR": asr_ms, "Sentiment": sent_ms, "Search": search_ms}
+    return {"heard": heard, "raw": raw, "proba": proba, "pred": pred, "matches": matches,
+            "timings": {k: v for k, v in timings.items() if v is not None}}
+
+
+def pipeline_trace(answer: dict) -> None:
+    """Pipeline trace for the defense: text → normalisation → tokens / ids → scores → output."""
+    import train_search as ts
+    hs = load_search()
+    heard = answer["heard"]
+    with st.expander("Pipeline trace (preprocessing, tokenization, scores)"):
+        if answer.get("raw") is not None:
+            st.markdown(f"**1. ASR output (raw):** `{answer['raw']}`")
+            st.markdown(f"**2. After removing voice commands:** `{heard}`")
+        else:
+            st.markdown(f"**1–2. Typed input:** `{heard}`")
+        q = ts.strip_filler(heard)
+        st.markdown(f"**3. Search normalisation** (filler words removed, lower-case for the tokenizer): `{q.lower()}`")
+        ids = hs.embed.sp.encode(q.lower())[: hs.embed.max_len]
+        pieces = [hs.embed.sp.id_to_piece(i) for i in ids]
+        st.markdown(f"**4a. Own encoder — SentencePiece unigram, 16k vocab** · {len(ids)} tokens "
+                    f"(max {hs.embed.max_len}, longer is truncated; padding id 0 is masked)")
+        st.code(" ".join(pieces) + "\nids: " + str(ids) + "\nattention mask: " + str([1] * len(ids)), language=None)
+        if hasattr(model, "tok"):
+            enc = model.tok(heard, truncation=True, max_length=256)
+            st.markdown(f"**4b. Sentiment — XLM-R SentencePiece (250k vocab)** · {len(enc['input_ids'])} tokens "
+                        "incl. `<s>` … `</s>` (max 256)")
+            st.code(" ".join(model.tok.convert_ids_to_tokens(enc["input_ids"])) + "\nids: " + str(enc["input_ids"]),
+                    language=None)
+        probs = ", ".join(f"{c}: {p:.3f}" for c, p in zip(model.classes_, answer["proba"]))
+        st.markdown(f"**5. Sentiment output** (softmax over NEGATIVE / POSITIVE logits): {probs} → **{answer['pred']}**")
+        own = ts.zscore(hs.own.scores(hs.embed([q])))[0]
+        lex = ts.zscore(hs.lex.scores(hs.lex_vec([q])))[0]
+        hyb = hs.w * own + (1 - hs.w) * lex
+        rows = [{"rank": r + 1, "film": hs.films.iloc[i]["title"], "hybrid": round(float(hyb[i]), 2),
+                 "own z": round(float(own[i]), 2), "BM25 z": round(float(lex[i]), 2)}
+                for r, i in enumerate(answer["matches"])]
+        st.markdown(f"**6. Search scores** — hybrid = {hs.w:.1f}·z(own) + {1 - hs.w:.1f}·z(BM25), "
+                    f"z = standardised over all {len(hs.films)} films")
+        st.dataframe(pd.DataFrame(rows), hide_index=True)
+        st.markdown("**Latency on this machine:** " + " · ".join(f"{k} {v:.0f} ms" for k, v in answer["timings"].items()))
 
 
 def show_answer(answer: dict) -> None:
@@ -228,6 +279,7 @@ def show_answer(answer: dict) -> None:
         if part:
             cards = "".join(ticket_html(row, featured=i == 0) for row in part)
             st.html(f'{tier_html(i)}<div class="tickets">{cards}</div>')
+    pipeline_trace(answer)
 
 
 def asset(name: str) -> str:
@@ -264,6 +316,15 @@ if recording and recording["id"] != state.get("handled"):
     state.answer = answer_voice(base64.b64decode(recording["wav"]))
     state.handled = recording["id"]
     st.rerun()
+
+# Typed input: for examples given by the instructor (same pipeline without ASR)
+with st.form("typed", clear_on_submit=False, border=False):
+    c1, c2 = st.columns([5, 1])
+    typed = c1.text_input("Или введите запрос текстом", label_visibility="collapsed",
+                          placeholder="Или введите запрос текстом (kk / ru)…")
+    if c2.form_submit_button("Найти") and typed.strip():
+        state.answer = answer_text(typed.strip())
+        st.rerun()
 
 if "answer" in state:
     show_answer(state.answer)

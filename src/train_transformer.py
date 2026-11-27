@@ -171,6 +171,9 @@ def main():
                     help="обучать и матрицу эмбеддингов (~190M параметров) — нужно много памяти/GPU")
     ap.add_argument("--limit", type=int, default=0, help="урезать данные для быстрой проверки")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--eval-every", type=int, default=500,
+                    help="every N steps: validation loss and macro-F1 on a fixed val subset → history.json")
+    ap.add_argument("--val-subset", type=int, default=2000)
     ap.add_argument("--resume", action="store_true",
                     help="продолжить с сохранённого в --out чекпоинта (после обрыва Colab)")
     ap.add_argument("--start-epoch", type=int, default=0,
@@ -220,9 +223,33 @@ def main():
 
     for _ in range(start_epoch * steps_per_epoch):  # расписание lr — с того места, где оборвалось
         sched.step()
+
+    # Learning curves: train loss (mean over the last N steps) vs validation loss / macro-F1 on a fixed subset
+    hist_path = out_dir / "history.json"
+    history = json.loads(hist_path.read_text()) if args.resume and hist_path.exists() else []
+    vsub = val.sample(min(args.val_subset, len(val)), random_state=args.seed)
+    t_start = time.time()
+
+    def validate(global_step, epoch, train_loss, full=False):
+        part = val if full else vsub
+        logits = predict_logits(model, tok, part["text"], device, args.max_len)
+        y = torch.tensor(part["y"].to_numpy(), device=device)
+        vloss = loss_fn(torch.tensor(logits, device=device), y).item()
+        rec = {"step": global_step, "epoch": round(epoch, 3), "train_loss": round(train_loss, 4),
+               "val_loss": round(vloss, 4), "val_macro_f1": round(f1_score(part["y"], logits.argmax(1), average="macro"), 4),
+               "val_n": len(part), "lr": sched.get_last_lr()[0], "minutes": round((time.time() - t_start) / 60, 1)}
+        if device.type == "cuda":
+            rec["peak_gpu_mem_gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 2)
+        history.append(rec)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        hist_path.write_text(json.dumps(history, indent=1))
+        print(f"  [val] шаг {global_step} · train {rec['train_loss']:.4f} · val loss {rec['val_loss']:.4f} · "
+              f"val macro-F1 {rec['val_macro_f1']:.4f} (n={len(part)})", flush=True)
+        model.train()
+        return rec
     for epoch in range(start_epoch, args.epochs):
         model.train()
-        t0, running = time.time(), 0.0
+        t0, running, window = time.time(), 0.0, []
         for step, b in enumerate(length_batches(lengths, args.batch_size, shuffle=True, seed=args.seed + epoch), 1):
             enc = tok([texts[i] for i in b], truncation=True, max_length=args.max_len, padding=True, pad_to_multiple_of=32,
                       return_tensors="pt").to(device)
@@ -231,14 +258,19 @@ def main():
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step(); sched.step(); opt.zero_grad()
             running += loss.item()
+            window.append(loss.item())
+            gstep = epoch * steps_per_epoch + step
+            if args.eval_every and gstep % args.eval_every == 0 and step != steps_per_epoch:
+                validate(gstep, gstep / steps_per_epoch, float(np.mean(window)))
+                window = []
             if step % 50 == 0 or step == steps_per_epoch:
                 el = time.time() - t0
                 print(f"  эпоха {epoch + 1} · шаг {step}/{steps_per_epoch} · loss {running / step:.4f} · "
                       f"{el / 60:.1f} мин, осталось ~{el / step * (steps_per_epoch - step) / 60:.0f} мин", flush=True)
 
-        val_logits = predict_logits(model, tok, val["text"], device, args.max_len)
-        f1 = f1_score(val["y"], val_logits.argmax(1), average="macro")
-        print(f"Эпоха {epoch + 1}: val macro-F1 = {f1:.4f}")
+        rec = validate((epoch + 1) * steps_per_epoch, epoch + 1, float(np.mean(window)) if window else running / step, full=True)
+        f1 = rec["val_macro_f1"]
+        print(f"Эпоха {epoch + 1}: val macro-F1 (full val) = {f1:.4f} · checkpoint rule: best full-val macro-F1")
         if f1 > best_f1:
             best_f1 = f1
             model.save_pretrained(out_dir); tok.save_pretrained(out_dir)
@@ -277,6 +309,10 @@ def main():
     }
     print(json.dumps(metrics, indent=2, ensure_ascii=False))
 
+    (REPORTS / "transformer_history.json").write_text(json.dumps(
+        {"config": vars(args), "device": str(device), "train_minutes": round((time.time() - t_start) / 60, 1),
+         "trainable_parameters": n_train, "best_val_macro_f1": best_f1, "logit_bias": bias.round(3).tolist(),
+         "history": history}, indent=1, default=str))
     (REPORTS / "transformer_classification_report.txt").write_text(report, encoding="utf-8")
     (REPORTS / "transformer_metrics.json").write_text(json.dumps(metrics, indent=2, ensure_ascii=False),
                                                       encoding="utf-8")

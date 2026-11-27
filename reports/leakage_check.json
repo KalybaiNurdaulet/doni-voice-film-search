@@ -1,0 +1,30 @@
+{
+  "near_duplicate_threshold": 0.9,
+  "similarity": "cosine, char_wb 3-5-gram TF-IDF",
+  "sentiment_total_reviews": 100502,
+  "sentiment_exact_duplicate_texts_in_dataset": 143,
+  "sentiment": {
+    "train": 76938,
+    "test": 19235,
+    "test_exact_in_train": 40,
+    "test_near_duplicate_in_train": 135,
+    "share_near_duplicate": 0.00702
+  },
+  "search_dev": {
+    "queries": 90,
+    "training_queries": 6667,
+    "exact_in_training": 0,
+    "near_duplicate_in_training": 0,
+    "max_similarity": 0.446,
+    "median_max_similarity": 0.233
+  },
+  "search_test": {
+    "queries": 182,
+    "training_queries": 6667,
+    "exact_in_training": 0,
+    "near_duplicate_in_training": 0,
+    "max_similarity": 0.472,
+    "median_max_similarity": 0.235
+  },
+  "search_note": "training queries are paraphrases of catalogue plot sentences for all films, including the evaluation targets (retrieval over a fixed catalogue); evaluation queries are hand-written and are checked here for textual overlap"
+}

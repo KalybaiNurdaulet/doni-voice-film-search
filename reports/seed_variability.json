@@ -1,0 +1,31 @@
+{
+  "model": "TF-IDF + LogReg",
+  "runs": [
+    {
+      "split_seed": 42,
+      "test_n": 19235,
+      "accuracy": 0.9533,
+      "macro_f1": 0.9431
+    },
+    {
+      "split_seed": 0,
+      "test_n": 19235,
+      "accuracy": 0.9544,
+      "macro_f1": 0.9444
+    },
+    {
+      "split_seed": 1,
+      "test_n": 19235,
+      "accuracy": 0.9495,
+      "macro_f1": 0.9385
+    },
+    {
+      "split_seed": 2,
+      "test_n": 19235,
+      "accuracy": 0.9493,
+      "macro_f1": 0.9383
+    }
+  ],
+  "macro_f1_mean": 0.9411,
+  "macro_f1_std": 0.0031
+}

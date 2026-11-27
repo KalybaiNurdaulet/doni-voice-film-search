@@ -7,38 +7,43 @@ user said.
 
 | NLP task | Input → output | Model used in the app | Baseline |
 |---|---|---|---|
-| Speech recognition (ASR) | 16 kHz mono WAV → text (kk / ru) | NeMo FastConformer-TDT, fine-tuned (`model_50000.nemo`) | Whisper-small KRASR |
+| Speech recognition (ASR) | 16 kHz mono WAV → text (kk / ru) | NeMo FastConformer-TDT (`model_50000.nemo`), **third-party checkpoint used as is** | Whisper-small KRASR |
 | Retrieval (main task) | query text → ranked list of films | Hybrid: own bi-encoder (7.3M params) + BM25 | BM25 alone |
 | Sentiment classification | text → NEGATIVE / POSITIVE + confidence | XLM-RoBERTa-base, fine-tuned | TF-IDF + Logistic Regression |
 
-Full details: [technical documentation](docs/Doni_technical_documentation_EN.pdf) ·
-[project report](docs/Doni_report_EN.pdf).
+We trained the retrieval encoder, the XLM-R fine-tune and the TF-IDF baseline. The ASR model was not trained
+by us; we only evaluate it.
+
+Full details: [project report](docs/Doni_report_EN.pdf) (structured like the defense: problem → data →
+architecture → training → evaluation → demo) · [technical documentation](docs/Doni_technical_documentation_EN.pdf).
 
 ## Headline results (held-out test splits)
 
 **Retrieval** — 182 hand-written test queries with a known target film
 (`data/search_queries_v3.csv`, split = `test`). The hybrid weight (0.4) was chosen on the 90 `dev` queries.
 
-| Model | Recall@1 | Recall@9 | MRR | Recall@9 kk | Recall@9 ru |
+| Model | Recall@1 | Recall@9 [95 % CI] | MRR | Recall@9 kk | Recall@9 ru |
 |---|---|---|---|---|---|
-| BM25 (baseline) | 0.385 | 0.604 | 0.465 | 0.493 | 0.758 |
-| Own encoder | 0.143 | 0.363 | 0.230 | 0.333 | 0.411 |
-| **Hybrid (app)** | **0.429** | **0.670** | **0.518** | **0.560** | **0.811** |
+| BM25 (baseline) | 0.385 | 0.610 [0.544, 0.681] | 0.465 | 0.507 | 0.758 |
+| Own encoder | 0.143 | 0.363 [0.297, 0.434] | 0.230 | 0.333 | 0.411 |
+| **Hybrid (app)** | **0.429** | **0.670 [0.604, 0.736]** | **0.519** | **0.560** | **0.811** |
 
-Source: [reports/search_metrics_search_v3_gpu.json](reports/search_metrics_search_v3_gpu.json).
+Hybrid − BM25 Recall@9: +0.060, paired-bootstrap 95 % CI [0.016, 0.110].
+Source: [reports/search_eval_app.json](reports/search_eval_app.json) (`src/evaluate_search.py`, the app's index).
 
 **Sentiment** — 19,235 reviews (20 % stratified hold-out, `random_state=42`, neutral class removed).
 
-| Model | Accuracy | Macro-P | Macro-R | Macro-F1 | F1 NEG | F1 POS |
+| Model | Accuracy | Macro-F1 [95 % CI] | F1 NEG | F1 POS | ROC-AUC | PR-AUC (NEG) |
 |---|---|---|---|---|---|---|
-| TF-IDF + LogReg (baseline) | 0.953 | 0.939 | 0.948 | 0.943 | 0.919 | 0.967 |
-| **XLM-R base (app)** | **0.976** | **0.970** | **0.971** | **0.970** | **0.957** | **0.983** |
+| TF-IDF + LogReg (baseline) | 0.953 | 0.943 [0.939, 0.947] | 0.919 | 0.967 | 0.990 | 0.978 |
+| **XLM-R base (app)** | **0.976** | **0.970 [0.968, 0.973]** | **0.957** | **0.983** | **0.996** | **0.991** |
 
-Sources: [reports/classification_report.txt](reports/classification_report.txt),
-[reports/transformer_binary_classification_report.txt](reports/transformer_binary_classification_report.txt).
+Source: [reports/sentiment_eval.json](reports/sentiment_eval.json) (`src/evaluate_sentiment.py`), confusion
+matrices in [reports/sentiment_confusion_matrices.png](reports/sentiment_confusion_matrices.png).
 
-**ASR** — word error rate on 7 own recordings (kk + ru): Whisper-small KRASR 0.63 → NeMo 0.14.
-This test set is small; see "Limitations".
+**ASR** (third-party model) — FLEURS test, corpus WER: Kazakh 0.112, Russian 0.137
+([reports/asr_fleurs.json](reports/asr_fleurs.json), `src/eval_asr_fleurs.py`). On 7 own voice queries:
+Whisper-small KRASR 0.63 → NeMo 0.14.
 
 ## Repository layout
 
@@ -56,7 +61,13 @@ src/
   train.py                 sentiment baseline: TF-IDF + LogReg
   train_transformer.py     sentiment: XLM-R fine-tuning
   experiment_kazsandra.py  experiment: adding KazSAnDRA (Kazakh reviews) to training
-  compare_asr.py, eval_asr.py   ASR evaluation (WER)
+  compare_asr.py, eval_asr.py   ASR evaluation on own recordings (WER)
+  eval_asr_fleurs.py       ASR evaluation on FLEURS test (WER, CER, CI, real-time factor)
+  evaluate_search.py       test metrics of the app's search with bootstrap CIs, failures, latency
+  evaluate_sentiment.py    test metrics of both sentiment models: P/R/F1, CM, ROC/PR-AUC, CIs, errors
+  check_leakage.py         exact / near-duplicate checks between training and test data
+  seed_variability.py      TF-IDF baseline over 4 random splits
+  plot_learning_curves.py  learning curves from training logs and history.json files
   fetch_checkpoints.py     downloads the large weights from Hugging Face Hub
 colab/                     notebooks for GPU training (search encoder, XLM-R)
 data/                      evaluation sets and small samples (large data is not in git)
@@ -92,7 +103,7 @@ Small files are in the repository. Large weights are stored outside git:
 | `models/search_v3_gpu/model.pt`, `spm.model`, configs, `app_index.npz`, `lexical.joblib` | ~60 MB | yes | — |
 | `models/search_v3_gpu/app_lex.npz` (BM25 matrix) | 122 MB | no | Hugging Face Hub |
 | `models/xlmr-sentiment/model.safetensors` | 1.0 GB | no | Hugging Face Hub |
-| `model_50000.nemo` (ASR) | 438 MB | no | Hugging Face Hub |
+| `model_50000.nemo` (ASR, third-party) | 438 MB | no | obtained from its authors; not redistributed by us |
 | `models/sentiment.joblib` (TF-IDF baseline) | 18 MB | yes | — |
 
 Large weights: [huggingface.co/Nurik2005/doni-models](https://huggingface.co/Nurik2005/doni-models).
@@ -113,9 +124,10 @@ python src/fetch_checkpoints.py
 | ASR references | `data/asr_references.csv` | yes | transcripts of own recordings (audio not published) |
 
 **Splits and leakage.** Sentiment: one stratified 80/20 split with `random_state=42`, shared by the
-baseline and XLM-R; XLM-R takes a further 10 % of train as validation. Only 7 duplicate texts exist in the
-whole dataset, and 3 of 20,101 test reviews also appear in train. Retrieval: test queries are hand-written and
-never used for training; the hybrid weight is selected on dev only.
+baseline and XLM-R; XLM-R takes a further 10 % of train as validation. 40 of 19,235 test reviews have an exact
+copy and 135 (0.7 %) a near-duplicate (cosine ≥ 0.9) in train — short generic texts. Retrieval: test queries
+are hand-written, split from dev by film, never used for training, and none is a near-duplicate of a training
+query; the hybrid weight is selected on dev only. Details: [reports/leakage_check.json](reports/leakage_check.json).
 
 ## Reproduce
 
@@ -137,9 +149,20 @@ sh v3.sh                                  # data preparation → training → ap
 #    or on GPU: colab/train_search.ipynb → copy the output to models/search_v3_gpu/,
 #    then: python src/search.py --build --model models/search_v3_gpu
 
-# 4. Evaluation
-python src/train_search.py --eval-only --out models/search_v3_gpu
+# 4. Evaluation (held-out test sets)
+python src/evaluate_search.py
+python src/evaluate_sentiment.py
+python src/check_leakage.py
+python src/seed_variability.py
+conda activate nemo && python src/eval_asr_fleurs.py nemo      # FLEURS parquet files: see the script
+conda activate p312 && python src/eval_asr_fleurs.py whisper && python src/eval_asr_fleurs.py report
+python src/plot_learning_curves.py
+python docs/build_defense_report.py                            # rebuild the report from reports/*.json
 ```
+
+Training scripts log validation loss and a validation metric to `history.json` every `--eval-every` steps.
+Checkpoint rule: XLM-R — best full-validation macro-F1 per epoch; retrieval encoder — final step of a fixed
+budget (the best-dev checkpoint is also saved as `model_best_dev.pt`).
 
 Seeds: `random_state=42` for sentiment splits, `--seed 42` for search training, `--seed 0` for data
 preparation.
@@ -152,12 +175,14 @@ python src/fetch_checkpoints.py   # once
 ./run.sh                  # http://localhost:8501
 ```
 
-Say "Привет, Дони" (Hi, Doni), describe a film, and finish with "На этом всё" (That's all).
+Say "Привет, Дони" (Hi, Doni), describe a film, and finish with "На этом всё" (That's all), or type a query
+into the text field. "Pipeline trace" under the results shows the normalised text, tokens, token ids,
+attention mask, sentiment probabilities, the own / BM25 scores of every film and the latency.
 
 ## Limitations
 
 - Kazakh queries are retrieved worse than Russian ones (Recall@9 0.56 vs 0.81).
 - The search test set has 182 queries, so differences of a few points are within noise.
-- The ASR comparison uses only 7 recordings.
+- End-to-end voice accuracy is measured on only 7 own recordings; the ASR model is third-party.
 - Sentiment is predicted for every utterance, including search requests that carry no opinion.
 - XLM-R does not detect sarcasm and is often over-confident.
