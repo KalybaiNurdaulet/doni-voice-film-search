@@ -1,6 +1,6 @@
 """ASR evaluation on a public held-out set: FLEURS test (Kazakh kk_kz and Russian ru_ru).
 
-The ASR model (model_50000.nemo) is a third-party checkpoint used as is; this script only measures it.
+The ASR model (model_50000.nemo) was trained by fellow students of our course and is used as is; this script only measures it.
 Baseline: Whisper-small KRASR (kk/ru fine-tune), int8, faster-whisper — the model the app used before.
 
 Data: download the two test parquet files once (≈1.4 GB, not in git):
@@ -97,7 +97,7 @@ def run(engine: str, limit: int):
 def report():
     res = {"dataset": "google/fleurs test (one recording per sentence id)",
            "normalisation": "lower-case, ё→е, punctuation removed",
-           "asr_model_note": "model_50000.nemo is a third-party checkpoint used as is (not trained in this project)"}
+           "asr_model_note": "model_50000.nemo was trained by fellow students of the course, used as is (not trained in this project)"}
     rng = np.random.default_rng(0)
     for f in sorted(CACHE.glob("*.jsonl")):
         rows = [json.loads(l) for l in f.read_text().splitlines()]

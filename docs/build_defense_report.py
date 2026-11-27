@@ -161,7 +161,7 @@ def build_story(PAGES):
               kpis([(f3(H.get("recall@9")), "Recall@9, film retrieval<br/>test, hybrid (BM25 baseline "
                      f"{f3(B.get('recall@9'))})"),
                     (f3(X.get("macro_f1")), f"macro-F1, sentiment<br/>test, XLM-R (TF-IDF baseline {f3(T.get('macro_f1'))})"),
-                    (f3(asr_kk_n.get("wer")), "WER, Kazakh ASR<br/>FLEURS test (third-party model)"),
+                    (f3(asr_kk_n.get("wer")), "WER, Kazakh ASR<br/>FLEURS test (course mates' model)"),
                     ("2,331", "films in the catalogue<br/>40,193 indexed texts")]),
               Spacer(1, 12),
               p("The report follows the six parts of the 10-minute defense: (1) problem and task, (2) data and "
@@ -193,7 +193,7 @@ def build_story(PAGES):
                 "recognised text, a sentiment label with a confidence, and nine films in three tiers of three, each "
                 "with title, year, genres and a description."),
               p("<b>Precise tasks.</b> The system chains three NLP tasks. We trained the retrieval encoder and the "
-                "sentiment models ourselves; the speech recogniser is a third-party checkpoint used as is."),
+                "sentiment models ourselves; the speech recogniser was trained by fellow students of our course and is used as is."),
               table([["Task", "Type", "Input", "Output / target", "Success criterion (fixed before testing)"],
                      ["Film retrieval (main task)", "dense + lexical retrieval", "query text (kk / ru / mixed)",
                       "ranking of 2,331 films; target = the film(s) the query describes",
@@ -228,7 +228,7 @@ def build_story(PAGES):
               table([["Data", "Size", "Language(s), domain", "Collection / labels", "Used for"],
                      ["kino.kz reviews (data.parquet)", "100,502 reviews of 4,943 films, 2003–2025; median 199 chars",
                       "ru 96,749 · kk 2,639 · cs 1,114; cinema reviews",
-                      "user reviews with a sentiment label (POSITIVE / NEUTRAL / NEGATIVE); no missing texts or labels",
+                      "user reviews with a sentiment label (POSITIVE / NEUTRAL / NEGATIVE), taken from a public GitHub dataset repository; no missing texts or labels",
                       "sentiment train/val/test; review texts in the search index"],
                      ["Film catalogue", "2,331 films (after removing 7 concerts and duplicates)",
                       "kk / ru / en descriptions and plots",
@@ -245,7 +245,7 @@ def build_story(PAGES):
                      ["FLEURS test", "349 kk + 344 ru sentences", "read Wikipedia sentences", "google/fleurs (HF Hub)",
                       "ASR evaluation only"]],
                     [0.17, 0.17, 0.17, 0.29, 0.20]),
-              p("Licensing: kino.kz reviews are used for research only and are not redistributed (not in git). TMDB data "
+              p("Licensing: the kino.kz reviews come from a public GitHub dataset repository; we use them for this course project and do not copy them into our repository. TMDB data "
                 "follows the TMDB API terms; Wikipedia text is CC BY-SA; KazParC, Tilmash and FLEURS are public research "
                 "releases. See appendix C.", SMALL),
               p("2.2 Labels, class distribution, duplicates and noise", H2),
@@ -323,7 +323,7 @@ def build_story(PAGES):
                      ["Sentiment", "fine-tuned XLM-RoBERTa-base",
                       "Pretrained on 100 languages including Kazakh and Russian, so it handles negation and context that "
                       "bag-of-n-grams cannot. Baseline: TF-IDF + logistic regression, trained on the same split."],
-                     ["ASR", "NeMo FastConformer (third-party)",
+                     ["ASR", "NeMo FastConformer (trained by course mates)",
                       "Replaced Whisper-small KRASR, which gave WER 0.63 on our recordings and was slow on a laptop CPU."]],
                     [0.12, 0.2, 0.68]),
               p("3.2 Own retrieval encoder (src/train_search.py)", H2),
@@ -362,7 +362,7 @@ def build_story(PAGES):
               p("3.5 Baseline: TF-IDF + logistic regression (src/train.py)", H2),
               p("Word 1–2-gram and character 2–5-gram TF-IDF features (500k dimensions in total) feed a logistic "
                 "regression (C = 4, class_weight = balanced, lbfgs, 2,000 iterations). Output: class probabilities."),
-              p("3.6 Speech recognition (third-party, used as is)", H2),
+              p("3.6 Speech recognition (trained by fellow students, used as is)", H2),
               p("model_50000.nemo: NVIDIA NeMo hybrid FastConformer encoder (17 layers, d_model 512, 8 heads, 8× "
                 "subsampling, 80 mel features) with a TDT transducer and a CTC decoder, BPE vocabulary of 1,024 for "
                 "Russian and Kazakh. We did not train or modify it; we only measure it (5.4) and post-process its output "
@@ -538,7 +538,7 @@ def build_story(PAGES):
                     [0.24, 0.18, 0.1, 0.18, 0.1, 0.2]),
               p("On 7 own voice-query recordings with reference transcripts (src/compare_asr.py) the WER was "
                 "0.63 for the previous Whisper pipeline and 0.14 for NeMo. FLEURS is read Wikipedia speech, not voice "
-                "queries, and we do not know whether the third-party model saw FLEURS during training, so these "
+                "queries, and FLEURS was not part of the model's training data (stt_ksd_50k per its config), but we did not train it ourselves, so these "
                 "numbers describe the component, not our contribution.", SMALL),
               p("5.5 Error analysis", H2)]
 
@@ -620,7 +620,7 @@ def build_story(PAGES):
                         "training with checkpoints on Drive).",
                         "<b>Limitations.</b> Kazakh queries lag Russian (0.56 vs 0.81 Recall@9); 182 test queries give "
                         "±6–7-point intervals; the encoder is under-trained; sentiment is assigned to non-opinion input; "
-                        "no sarcasm handling; ASR is third-party and end-to-end voice accuracy is measured on 7 recordings only.",
+                        "no sarcasm handling; ASR was trained by course mates, not by us, and end-to-end voice accuracy is measured on 7 recordings only.",
                         "<b>Next steps.</b> Train the encoder to the planned 40k steps with BM25 hard negatives; collect real "
                         "user voice queries for an end-to-end test set; add a \"not a review\" gate before sentiment; "
                         "temperature-scale XLM-R probabilities; enlarge the Kazakh test queries."]),
@@ -666,7 +666,7 @@ def build_story(PAGES):
                         "Voice recordings are saved only when DONI_SAVE_AUDIO=1 and are not in the repository.",
                         "Machine-translated Kazakh descriptions can contain errors; they are marked in the data.",
                         "Sentiment predictions on non-review input should not be used to profile users.",
-                        "The ASR checkpoint is third-party and is not redistributed by us."]),
+                        "The ASR checkpoint was trained by fellow students of our course; they shared it with us and we do not redistribute it."]),
               p("Appendix D. Related work", H1),
               *bullets(["BM25 (Robertson &amp; Zaragoza, 2009) — the lexical baseline.",
                         "Dense bi-encoder retrieval with in-batch negatives: DPR (Karpukhin et al., 2020); InfoNCE loss "

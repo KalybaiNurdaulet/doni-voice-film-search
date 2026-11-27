@@ -3,7 +3,7 @@
 Run from the project root: python src/fetch_checkpoints.py
 - models/xlmr-sentiment/model.safetensors  sentiment (XLM-R base, fine-tuned)
 - models/search_v3_gpu/app_lex.npz         BM25 matrix of the search index
-The ASR checkpoint model_50000.nemo is third-party and is not redistributed here (see README).
+The ASR checkpoint model_50000.nemo was trained by fellow students and is not redistributed here (see README).
 """
 from pathlib import Path
 

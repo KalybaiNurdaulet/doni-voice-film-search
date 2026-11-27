@@ -7,12 +7,12 @@ user said.
 
 | NLP task | Input → output | Model used in the app | Baseline |
 |---|---|---|---|
-| Speech recognition (ASR) | 16 kHz mono WAV → text (kk / ru) | NeMo FastConformer-TDT (`model_50000.nemo`), **third-party checkpoint used as is** | Whisper-small KRASR |
+| Speech recognition (ASR) | 16 kHz mono WAV → text (kk / ru) | NeMo FastConformer-TDT (`model_50000.nemo`), **trained by fellow students of our course; used as is** | Whisper-small KRASR |
 | Retrieval (main task) | query text → ranked list of films | Hybrid: own bi-encoder (7.3M params) + BM25 | BM25 alone |
 | Sentiment classification | text → NEGATIVE / POSITIVE + confidence | XLM-RoBERTa-base, fine-tuned | TF-IDF + Logistic Regression |
 
-We trained the retrieval encoder, the XLM-R fine-tune and the TF-IDF baseline. The ASR model was not trained
-by us; we only evaluate it.
+We trained the retrieval encoder, the XLM-R fine-tune and the TF-IDF baseline. The ASR model was trained by fellow
+students of our course; we use it as is and only evaluate it.
 
 Full details: [project report](docs/Doni_report_EN.pdf) (structured like the defense: problem → data →
 architecture → training → evaluation → demo) · [technical documentation](docs/Doni_technical_documentation_EN.pdf).
@@ -41,7 +41,7 @@ Source: [reports/search_eval_app.json](reports/search_eval_app.json) (`src/evalu
 Source: [reports/sentiment_eval.json](reports/sentiment_eval.json) (`src/evaluate_sentiment.py`), confusion
 matrices in [reports/sentiment_confusion_matrices.png](reports/sentiment_confusion_matrices.png).
 
-**ASR** (third-party model) — FLEURS test, corpus WER: Kazakh 0.112, Russian 0.137
+**ASR** (model trained by fellow students, not by us) — FLEURS test, corpus WER: Kazakh 0.112, Russian 0.137
 ([reports/asr_fleurs.json](reports/asr_fleurs.json), `src/eval_asr_fleurs.py`). On 7 own voice queries:
 Whisper-small KRASR 0.63 → NeMo 0.14.
 
@@ -103,7 +103,7 @@ Small files are in the repository. Large weights are stored outside git:
 | `models/search_v3_gpu/model.pt`, `spm.model`, configs, `app_index.npz`, `lexical.joblib` | ~60 MB | yes | — |
 | `models/search_v3_gpu/app_lex.npz` (BM25 matrix) | 122 MB | no | Hugging Face Hub |
 | `models/xlmr-sentiment/model.safetensors` | 1.0 GB | no | Hugging Face Hub |
-| `model_50000.nemo` (ASR, third-party) | 438 MB | no | obtained from its authors; not redistributed by us |
+| `model_50000.nemo` (ASR, trained by fellow students) | 438 MB | no | shared with us by its authors (course mates); not redistributed — ask them for a copy |
 | `models/sentiment.joblib` (TF-IDF baseline) | 18 MB | yes | — |
 
 Large weights: [huggingface.co/Nurik2005/doni-models](https://huggingface.co/Nurik2005/doni-models).
@@ -117,7 +117,7 @@ python src/fetch_checkpoints.py
 
 | Data | Size | In git | Source |
 |---|---|---|---|
-| Labelled reviews (`data.parquet`) | 100,502 reviews; ru 96,749 / kk 2,639 / cs 1,114; POS 68,858 / NEG 27,315 / NEU 4,329 | no | kino.kz user reviews; not redistributed in this repository |
+| Labelled reviews (`data.parquet`) | 100,502 reviews; ru 96,749 / kk 2,639 / cs 1,114; POS 68,858 / NEG 27,315 / NEU 4,329 | no | kino.kz user reviews from a public GitHub dataset repository; not copied into this repository |
 | Film catalogue | 2,331 films with kk / ru / en descriptions | no | Wikidata, Wikipedia, TMDB API (needs `TMDB_TOKEN` in `.env`) |
 | Search evaluation queries | 272 (dev 90 / test 182) | yes | written by the team, `data/search_queries_v3.csv` |
 | Synthetic sentiment checks | `data/synthetic.jsonl` | yes | written by the team |
@@ -183,6 +183,6 @@ attention mask, sentiment probabilities, the own / BM25 scores of every film and
 
 - Kazakh queries are retrieved worse than Russian ones (Recall@9 0.56 vs 0.81).
 - The search test set has 182 queries, so differences of a few points are within noise.
-- End-to-end voice accuracy is measured on only 7 own recordings; the ASR model is third-party.
+- End-to-end voice accuracy is measured on only 7 own recordings; the ASR model was trained by fellow students, not by us.
 - Sentiment is predicted for every utterance, including search requests that carry no opinion.
 - XLM-R does not detect sarcasm and is often over-confident.
