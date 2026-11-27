@@ -1,0 +1,112 @@
+.stage {
+  --l: 0;
+  --orb: clamp(170px, 24vh, 230px);
+  position: relative;
+  height: clamp(460px, 74vh, 700px);
+  overflow: hidden;
+  transition: height .55s cubic-bezier(.3, .9, .3, 1);
+}
+.stage.compact { --orb: 132px; height: 340px; }
+
+canvas {
+  position: absolute;
+  inset: 0 0 74px;
+  width: 100%;
+  height: calc(100% - 74px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+}
+
+.orb-slot {
+  position: absolute;
+  inset: 0 0 74px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* Жидкое стекло: за кругом идут полосы частот, стекло их размывает и подсвечивает */
+.orb {
+  position: relative;
+  width: var(--orb);
+  height: var(--orb);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform;
+  transition: width .55s ease, height .55s ease;
+  background:
+    radial-gradient(circle at 50% 118%, rgba(255, 240, 176, .72), rgba(255, 240, 176, 0) 58%),
+    linear-gradient(155deg, rgba(255, 246, 201, .46), rgba(255, 228, 138, .24));
+  -webkit-backdrop-filter: blur(7px) saturate(180%) brightness(1.16);
+  backdrop-filter: blur(7px) saturate(180%) brightness(1.16);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .95),
+    inset 0 -3px 3px rgba(255, 244, 196, .75),
+    inset 0 0 0 1.5px rgba(255, 255, 255, .42),
+    inset 0 -24px 44px rgba(255, 207, 92, .34),
+    inset 0 22px 40px rgba(255, 255, 255, .16),
+    0 22px 64px rgba(255, 214, 102, calc(.16 + var(--l) * .46));
+}
+.orb:focus-visible { outline: 3px solid #fff3c4; outline-offset: 6px; }
+
+.shine {
+  position: absolute;
+  top: 7%;
+  left: 17%;
+  width: 66%;
+  height: 34%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .76), rgba(255, 255, 255, 0));
+  filter: blur(1.5px);
+}
+
+.orb svg {
+  position: absolute;
+  inset: 31%;
+  fill: none;
+  stroke: #4a3604;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.orb svg rect { fill: #4a3604; }
+
+[data-state="rec"] .orb { background:
+    radial-gradient(circle at 50% 118%, rgba(255, 236, 150, .92), rgba(255, 236, 150, 0) 62%),
+    linear-gradient(155deg, rgba(255, 246, 195, .68), rgba(255, 224, 120, .42)); }
+[data-state="busy"] .orb { cursor: progress; animation: breathe 1.3s ease-in-out infinite; }
+[data-state="boot"] .orb, [data-state="denied"] .orb, [data-state="off"] .orb { opacity: .6; }
+
+.copy {
+  position: absolute;
+  inset: auto 16px 0;
+  height: 74px;
+  text-align: center;
+  color: #eef1f7;
+  font-family: var(--st-font, sans-serif);
+}
+.status {
+  font-family: var(--st-heading-font, var(--st-font, sans-serif));
+  font-weight: 500;
+  font-size: clamp(16px, 2.3vw, 21px);
+  line-height: 1.3;
+}
+.caption {
+  margin-top: 8px;
+  overflow: hidden;
+  color: #a3aec4;
+  font-size: 15px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  direction: rtl;  /* длинная фраза обрезается слева: видны последние слова */
+  unicode-bidi: plaintext;
+}
+
+@keyframes breathe { 50% { transform: scale(1.09); } }
+@media (prefers-reduced-motion: reduce) {
+  .stage, .orb { transition: none; }
+  [data-state="busy"] .orb { animation: none; }
+}

@@ -1,0 +1,8 @@
+[theme]
+base = "dark"
+primaryColor = "#F5C542"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#172238"
+textColor = "#EEF1F7"
+font = "Golos Text:https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap"
+headingFont = "Unbounded:https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=swap"
