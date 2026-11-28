@@ -391,6 +391,10 @@ S += [PageBreak(), p("5. Stage 4. Speech recognition", H1),
       *note("WER = (substitutions + insertions + deletions) / number of reference words. The evaluation uses only "
             "7 recordings, so it is a rough indication, not a statistically reliable figure. A reliable estimate needs "
             "50–100 recordings."),
+      p("<b>Public benchmark (FLEURS test, src/eval_asr_fleurs.py → reports/asr_fleurs.json).</b> 349 Kazakh and 344 "
+        "Russian utterances, corpus WER after lower-casing and removing punctuation: NeMo 0.112 kk / 0.137 ru "
+        "(95 % CI 0.099–0.128 / 0.125–0.151), previous Whisper-small KRASR 0.297 kk / 0.162 ru. On CPU NeMo needs "
+        "≈ 0.3 s per utterance, Whisper ≈ 8 s. The NeMo model was trained by fellow students; we only measure it."),
       ]
 
 # =====================================================================================================
@@ -449,6 +453,12 @@ S += [PageBreak(), p("6. Stage 5. Sentiment analysis", H1),
           ["Logit offsets", "tuned on validation", "grid: NEUTRAL −1…3, NEGATIVE −1…1, step 0.1 (3 classes); found NEG +0.1, NEU +0.6"],
           ["Hardware", "Google Colab, NVIDIA T4", "~1–1.5 h; resumed after disconnects via --resume"],
       ]),
+      p("<b>Learning curves.</b> The deployed run logged only training loss. To show validation loss we re-ran the same "
+        "recipe in Colab as a 2-class model with validation every 500 steps (src/train_transformer.py --eval-every 500 → "
+        "reports/transformer_history.json). Validation loss is lowest (≈ 0.12) after epochs 1–2 and rises in epoch 3 while "
+        "training loss keeps falling (mild over-fitting in loss); validation macro-F1 stays flat (0.9673 → 0.9677). Test "
+        "macro-F1 of the re-run is 0.968, inside the CI of the deployed model (0.970), so the deployed model was kept.", P),
+      figure("curves_xlmr.png", "Fig. XLM-R 2-class re-run: training / validation loss and validation macro-F1."),
       p("6.5 Results: 3 classes (test, 20,101 reviews)", H2),
       *table([
           ["Class", "TF-IDF: P / R / F1", "XLM-R: P / R / F1", "Support"],
