@@ -439,7 +439,7 @@ def build_story(PAGES):
                         "temperature 0.05; encoder size (chosen to train within a 150-minute GPU budget); BM25 k1/b defaults; "
                         "TF-IDF C = 4.",
                         "<b>Experiments run:</b> retrieval encoder v1, v2, v3 (laptop) and v3 (GPU); sentiment TF-IDF, "
-                        "XLM-R 3-class, KazSAnDRA data experiment, neutral-class removal. Records: appendix A.",
+                        "XLM-R 3-class, KazSAnDRA data experiment, neutral-class removal, XLM-R 2-class re-run with curves. Records: appendix A.",
                         "<b>Seeds:</b> 42 everywhere for training; split seed 42."]),
               ]
     if seeds:
@@ -455,8 +455,10 @@ def build_story(PAGES):
                      ["Retrieval encoder", "under-fitted, converging", "training loss still decreasing at the end of the "
                       "budget (Fig. 1); the run stopped at 51 % of the planned 40k steps", "kept the final checkpoint; more "
                       "steps are the first next step"],
-                     ["XLM-R", "no over-fitting at 3 epochs", "validation macro-F1 rises every epoch (0.769 → 0.803 → 0.815)",
-                      "selected epoch 3 by validation"],
+                     ["XLM-R", "no over-fitting in the metric; mild over-fitting in loss in epoch 3",
+                      "deployed run: validation macro-F1 rises every epoch (0.769 → 0.803 → 0.815); 2-class re-run (Fig. 4): "
+                      "validation loss rises in epoch 3 while macro-F1 stays flat (0.9673 → 0.9677)",
+                      "selected the checkpoint by validation macro-F1; 2 epochs would be enough"],
                      ["Class imbalance (sentiment)", "NEG 28 % vs POS 72 %", "plain accuracy would hide NEG errors",
                       "class weights (power 0.5), logit bias on validation, report macro-F1, per-class P/R and PR-AUC"],
                      ["Language imbalance", "kk is 2.6 % of reviews; kk queries are harder", "Recall@9 kk 0.56 vs ru 0.81",
@@ -645,11 +647,15 @@ def build_story(PAGES):
                       "models/search_v3 (local); reports/search_metrics_search_v3.json"],
                      ["<b>Search v3 GPU (deployed)</b>", "batch 512, lr 8e-4, fp16, 20,442 steps", "test R@9 0.670, dev 0.767",
                       "models/search_v3_gpu/model.pt (git); reports/search_metrics_search_v3_gpu.json, search_eval_app.json"],
+                     ["Search: re-run with curves", "laptop, batch 192, lr 5e-4, 8,000 steps, validation every 500",
+                      "learning curves only (Fig. 3)", "reports/search_history_search_v3_curves.json"],
                      ["Sentiment TF-IDF", "word + char TF-IDF, LogReg", "test macro-F1 0.943 (2 classes)", "models/sentiment.joblib (git); reports/classification_report.txt"],
                      ["KazSAnDRA experiment", "TF-IDF + Kazakh general-domain sentiment corpus", "kk film reviews 0.78 → 0.68–0.73 macro-F1 (worse); not used", "reports/kazsandra_experiment.txt"],
                      ["XLM-R 3-class", "Colab T4, 3 epochs, lr 2e-5", "test macro-F1 0.788 (3 classes)", "reports/transformer_classification_report.txt"],
                      ["<b>XLM-R, NEUTRAL masked (deployed)</b>", "same checkpoint, 2-way softmax", "test macro-F1 0.970",
                       "HF Hub Nurik2005/doni-models; reports/sentiment_eval.json"],
+                     ["XLM-R 2-class re-run", "same recipe, validation every 500 steps", "test macro-F1 0.968 (not deployed)",
+                      "reports/transformer_history.json, reports/xlmr_2class/"],
                      ["Neutral removal", "data and app 2-class", "see 2.2", "backup_3class/ (local)"]],
                     [0.2, 0.27, 0.25, 0.28]),
               p("Search versions v1–v3 were compared on the same test queries as development history. They were not "
@@ -711,7 +717,8 @@ def build_story(PAGES):
                 "warm-up: stable for Transformers."],
                ["What do the learning curves show? How do you spot over/underfitting?",
                 "Over-fitting = training loss falls while validation loss rises / validation metric drops. XLM-R validation "
-                "F1 rises every epoch (no over-fitting); encoder loss still falling at the budget (under-fitted). (4.2, 4.4)"],
+                "F1 rises every epoch; in the 2-class re-run validation loss rises in epoch 3 while F1 stays flat (mild over-fitting "
+                "in loss, none in the metric); encoder validation loss still falling at the end (under-fitted). (4.2, 4.4)"],
                ["Precision vs recall vs F1?",
                 "Precision: of the reviews predicted NEGATIVE, the share truly NEGATIVE. Recall: of the truly NEGATIVE, the "
                 "share found. F1: their harmonic mean (high only if both are high)."],

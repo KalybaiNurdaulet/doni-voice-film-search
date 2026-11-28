@@ -15,7 +15,7 @@ We trained the retrieval encoder, the XLM-R fine-tune and the TF-IDF baseline. T
 students of our course; we use it as is and only evaluate it.
 
 Full details: [project report](docs/Doni_report_EN.pdf) (structured like the defense: problem → data →
-architecture → training → evaluation → demo) · [technical documentation](docs/Doni_technical_documentation_EN.pdf).
+architecture → training → evaluation → demo) · [Russian translation](docs/Doni_report_RU.pdf) · [technical documentation](docs/Doni_technical_documentation_EN.pdf).
 
 ## Headline results (held-out test splits)
 
