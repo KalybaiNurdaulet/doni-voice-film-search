@@ -42,7 +42,7 @@ Source: [reports/sentiment_eval.json](reports/sentiment_eval.json) (`src/evaluat
 matrices in [reports/sentiment_confusion_matrices.png](reports/sentiment_confusion_matrices.png).
 
 **ASR** (model trained by fellow students, not by us) — FLEURS test, corpus WER: Kazakh 0.112, Russian 0.137
-([reports/asr_fleurs.json](reports/asr_fleurs.json), `src/eval_asr_fleurs.py`). On 7 own voice queries:
+(previous Whisper-small KRASR: 0.297 / 0.162) ([reports/asr_fleurs.json](reports/asr_fleurs.json), `src/eval_asr_fleurs.py`). On 7 own voice queries:
 Whisper-small KRASR 0.63 → NeMo 0.14.
 
 ## Repository layout
@@ -163,6 +163,10 @@ python docs/build_defense_report.py                            # rebuild the rep
 Training scripts log validation loss and a validation metric to `history.json` every `--eval-every` steps.
 Checkpoint rule: XLM-R — best full-validation macro-F1 per epoch; retrieval encoder — final step of a fixed
 budget (the best-dev checkpoint is also saved as `model_best_dev.pt`).
+Learning curves with validation loss: [reports/curves_xlmr.png](reports/curves_xlmr.png) (XLM-R 2-class re-run,
+test macro-F1 0.968, within the CI of the deployed model) and
+[reports/curves_search_history_search_v3_curves.png](reports/curves_search_history_search_v3_curves.png)
+(laptop reproduction run of the retrieval encoder).
 
 Seeds: `random_state=42` for sentiment splits, `--seed 42` for search training, `--seed 0` for data
 preparation.

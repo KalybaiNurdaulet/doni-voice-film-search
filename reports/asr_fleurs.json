@@ -1,7 +1,7 @@
 {
   "dataset": "google/fleurs test (one recording per sentence id)",
   "normalisation": "lower-case, ё→е, punctuation removed",
-  "asr_model_note": "model_50000.nemo is a third-party checkpoint used as is (not trained in this project)",
+  "asr_model_note": "model_50000.nemo was trained by fellow students of the course, used as is (not trained in this project)",
   "nemo_kk_kz": {
     "utterances": 349,
     "wer": 0.1118,
@@ -23,5 +23,27 @@
     "cer": 0.0636,
     "real_time_factor_cpu": 0.032,
     "median_seconds_per_utterance": 0.36
+  },
+  "whisper_kk_kz": {
+    "utterances": 349,
+    "wer": 0.2966,
+    "wer_95ci": [
+      0.2775,
+      0.3155
+    ],
+    "cer": 0.0839,
+    "real_time_factor_cpu": 0.722,
+    "median_seconds_per_utterance": 8.79
+  },
+  "whisper_ru_ru": {
+    "utterances": 344,
+    "wer": 0.1617,
+    "wer_95ci": [
+      0.148,
+      0.1757
+    ],
+    "cer": 0.0646,
+    "real_time_factor_cpu": 0.784,
+    "median_seconds_per_utterance": 7.91
   }
 }

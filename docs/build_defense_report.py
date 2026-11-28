@@ -407,8 +407,17 @@ def build_story(PAGES):
                          "validation InfoNCE loss on 768 held-out review↔description pairs, and dev Recall@9 of the "
                          "encoder alone. Source reports/search_history_search_v3_curves.json.", width=0.95 * W)]
     if hist_x:
-        story += [figure(REP / "curves_xlmr.png", "Figure 4. XLM-R re-run with validation loss logging "
-                         "(reports/transformer_history.json).", width=0.95 * W)]
+        xm = J("xlmr_2class/transformer_metrics.json") or {}
+        x_test = (xm.get("kino_all") or {}).get("macro_f1")
+        story += [figure(REP / "curves_xlmr.png", "Figure 4. XLM-R re-run with validation logging every 500 steps "
+                         "(same recipe and split as the deployed model, but trained directly on 2 classes; Colab T4, "
+                         f"{hist_x['history'][-1]['minutes']:.0f} min; source reports/transformer_history.json). Validation "
+                         "loss reaches its minimum (≈ 0.12) at the end of epochs 1–2 and rises during epoch 3 while training "
+                         "loss keeps falling — mild over-fitting in loss. Validation macro-F1 is flat after epoch 2 "
+                         "(0.9673 → 0.9677), so the checkpoint rule (best full-validation macro-F1) changes almost nothing. "
+                         f"Test macro-F1 of this run is {f3(x_test)} vs {f3(0.9702)} for the deployed masked 3-class model, "
+                         "inside the bootstrap CI, so the deployed model was kept and this run serves as the learning-curve "
+                         "evidence (reports/xlmr_2class/).", width=0.95 * W)]
     missing = []
     if not curves_run and not hist_s:
         missing.append("retrieval encoder")

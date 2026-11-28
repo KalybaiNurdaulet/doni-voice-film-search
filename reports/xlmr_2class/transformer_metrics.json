@@ -1,0 +1,41 @@
+{
+  "kino_all": {
+    "n": 19235,
+    "macro_f1": 0.968,
+    "accuracy": 0.974
+  },
+  "cs": {
+    "n": 228,
+    "macro_f1": 1.0,
+    "accuracy": 1.0
+  },
+  "kk": {
+    "n": 534,
+    "macro_f1": 0.982,
+    "accuracy": 0.996
+  },
+  "ru": {
+    "n": 18473,
+    "macro_f1": 0.968,
+    "accuracy": 0.973
+  },
+  "synthetic_challenge": {
+    "n": 28,
+    "macro_f1": 0.929,
+    "accuracy": 0.929,
+    "by_case": {
+      "misleading_words": 1.0,
+      "mixed_overall_negative": 1.0,
+      "mixed_overall_positive": 1.0,
+      "negation": 0.8,
+      "niche": 1.0,
+      "one_timer": 1.0,
+      "part_bad": 1.0,
+      "plain": 1.0,
+      "sarcasm": 0.5,
+      "short": 1.0,
+      "unmet_expectation": 1.0,
+      "unmet_expectation_positive": 1.0
+    }
+  }
+}
